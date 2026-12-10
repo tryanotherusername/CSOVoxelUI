@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <VCProjectVersion>17.0</VCProjectVersion>
+    <Keyword>Win32Proj</Keyword>
+    <ProjectGuid>{d6cdf79c-cd55-44d4-a735-1b7c90567c45}</ProjectGuid>
+    <RootNamespace>CSOVoxelUI</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings" />
+  <ImportGroup Label="Shared" />
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>_DEBUG;_WINDOWS;_7ZIP_ST;Z7_ST;NOMINMAX;WIN32_LEAN_AND_MEAN;_CRT_SECURE_NO_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <LanguageStandard>stdcpp17</LanguageStandard>
+      <LanguageStandard_C>stdc17</LanguageStandard_C>
+      <AdditionalIncludeDirectories>src;third_party\imgui;third_party\imgui\backends;third_party\lzma;third_party\rle;third_party\lzss;third_party\jsoncons;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <AdditionalDependencies>d3d11.lib;dxgi.lib;d3dcompiler.lib;comdlg32.lib;shell32.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+    <PostBuildEvent>
+      <Command>xcopy /E /I /Y "$(ProjectDir)resource" "$(OutDir)resource"</Command>
+    </PostBuildEvent>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>NDEBUG;_WINDOWS;_7ZIP_ST;Z7_ST;NOMINMAX;WIN32_LEAN_AND_MEAN;_CRT_SECURE_NO_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <LanguageStandard>stdcpp17</LanguageStandard>
+      <LanguageStandard_C>stdc17</LanguageStandard_C>
+      <AdditionalIncludeDirectories>src;third_party\imgui;third_party\imgui\backends;third_party\lzma;third_party\rle;third_party\lzss;third_party\jsoncons;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <AdditionalDependencies>d3d11.lib;dxgi.lib;d3dcompiler.lib;comdlg32.lib;shell32.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+    <PostBuildEvent>
+      <Command>xcopy /E /I /Y "$(ProjectDir)resource" "$(OutDir)resource"</Command>
+    </PostBuildEvent>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="src\main.cpp" />
+    <ClCompile Include="src\core\Types.cpp" />
+    <ClCompile Include="src\core\VoxelDoc.cpp" />
+    <ClCompile Include="src\core\VoxelSection.cpp" />
+    <ClCompile Include="src\core\VoxelGlobalData.cpp" />
+    <ClCompile Include="src\core\VoxelProp.cpp" />
+    <ClCompile Include="src\core\VoxelChunk.cpp" />
+    <ClCompile Include="src\core\VoxelLightChunk.cpp" />
+    <ClCompile Include="src\core\VoxelEntity.cpp" />
+    <ClCompile Include="src\core\VoxelScript.cpp" />
+    <ClCompile Include="src\core\VoxelWorld.cpp" />
+    <ClCompile Include="src\ui\App.cpp" />
+    <ClCompile Include="src\ui\FileDialog.cpp" />
+    <ClCompile Include="src\ui\MainWindow.cpp" />
+    <ClCompile Include="src\ui\GlobalDataPanel.cpp" />
+    <ClCompile Include="src\ui\EntityPanel.cpp" />
+    <ClCompile Include="src\ui\ScriptPanel.cpp" />
+    <ClCompile Include="src\ui\ChunkPanel.cpp" />
+    <ClCompile Include="src\ui\RawSectionsPanel.cpp" />
+    <ClCompile Include="third_party\imgui\imgui.cpp" />
+    <ClCompile Include="third_party\imgui\imgui_draw.cpp" />
+    <ClCompile Include="third_party\imgui\imgui_tables.cpp" />
+    <ClCompile Include="third_party\imgui\imgui_widgets.cpp" />
+    <ClCompile Include="third_party\imgui\misc\cpp\imgui_stdlib.cpp" />
+    <ClCompile Include="third_party\imgui\backends\imgui_impl_win32.cpp" />
+    <ClCompile Include="third_party\imgui\backends\imgui_impl_dx11.cpp" />
+    <ClCompile Include="third_party\lzma\CpuArch.c" />
+    <ClCompile Include="third_party\lzma\LzFind.c" />
+    <ClCompile Include="third_party\lzma\LzmaDec.c" />
+    <ClCompile Include="third_party\lzma\LzmaEnc.c" />
+    <ClCompile Include="third_party\rle\rle.cpp" />
+    <ClCompile Include="third_party\lzss\lzss.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="src\core\Types.h" />
+    <ClInclude Include="src\core\VoxelFile.h" />
+    <ClInclude Include="src\core\VoxelDoc.h" />
+    <ClInclude Include="src\core\VoxelSection.h" />
+    <ClInclude Include="src\core\VoxelGlobalData.h" />
+    <ClInclude Include="src\core\VoxelProp.h" />
+    <ClInclude Include="src\core\VoxelChunk.h" />
+    <ClInclude Include="src\core\VoxelLightChunk.h" />
+    <ClInclude Include="src\core\VoxelEntity.h" />
+    <ClInclude Include="src\core\VoxelScript.h" />
+    <ClInclude Include="src\core\VoxelWorld.h" />
+    <ClInclude Include="src\ui\App.h" />
+    <ClInclude Include="src\ui\FileDialog.h" />
+    <ClInclude Include="third_party\lzma\7zTypes.h" />
+    <ClInclude Include="third_party\lzma\Compiler.h" />
+    <ClInclude Include="third_party\lzma\Precomp.h" />
+    <ClInclude Include="third_party\lzma\CpuArch.h" />
+    <ClInclude Include="third_party\lzma\LzFind.h" />
+    <ClInclude Include="third_party\lzma\LzHash.h" />
+    <ClInclude Include="third_party\lzma\LzmaDec.h" />
+    <ClInclude Include="third_party\lzma\LzmaEnc.h" />
+    <ClInclude Include="third_party\rle\rle.h" />
+    <ClInclude Include="third_party\lzss\lzss.h" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets" />
+</Project>

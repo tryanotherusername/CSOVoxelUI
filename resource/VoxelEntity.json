@@ -1,0 +1,4771 @@
+{
+    "EntityType": [
+        {
+            "VoxelId": 1,
+            "ClassName": "C_VoxelDoor",
+            "Value": 2,
+            "Send": true,
+            "Receive": true,
+            "MaxSend": 5,
+            "MaxReceive": 1,
+            "Info": [
+                {
+                    "offset": 152,
+                    "size": 1,
+                    "flag": 1,
+                    "type": "bool"
+                },
+                {
+                    "offset": 153,
+                    "size": 1,
+                    "flag": 9,
+                    "type": "u8"
+                },
+                {
+                    "offset": 0,
+                    "size": 0,
+                    "flag": 0,
+                    "type": "end"
+                }
+            ]
+        },
+        {
+            "VoxelId": 2,
+            "ClassName": "C_VoxelArea",
+            "Value": 1,
+            "Send": true,
+            "Receive": false,
+            "MaxSend": 5,
+            "MaxReceive": 0,
+            "Info": [
+                {
+                    "offset": 152,
+                    "size": 1,
+                    "flag": 1,
+                    "type": "bool"
+                },
+                {
+                    "offset": 0,
+                    "size": 0,
+                    "flag": 0,
+                    "type": "end"
+                }
+            ]
+        },
+        {
+            "VoxelId": 3,
+            "ClassName": "C_VoxelPlayerSpawn",
+            "Value": 2,
+            "Send": false,
+            "Receive": true,
+            "MaxSend": 0,
+            "MaxReceive": 1,
+            "Info": [
+                {
+                    "offset": 152,
+                    "size": 1,
+                    "flag": 9,
+                    "type": "u8"
+                },
+                {
+                    "offset": 153,
+                    "size": 1,
+                    "flag": 1,
+                    "type": "bool"
+                },
+                {
+                    "offset": 0,
+                    "size": 0,
+                    "flag": 0,
+                    "type": "end"
+                }
+            ]
+        },
+        {
+            "VoxelId": 4,
+            "ClassName": "C_VoxelMonsterSpawner",
+            "Value": 2,
+            "Send": true,
+            "Receive": true,
+            "MaxSend": 5,
+            "MaxReceive": 1,
+            "Info": [
+                {
+                    "offset": 156,
+                    "size": 4,
+                    "flag": 9,
+                    "type": "i32"
+                },
+                {
+                    "offset": 160,
+                    "size": 4,
+                    "flag": 2,
+                    "type": "i32"
+                },
+                {
+                    "offset": 164,
+                    "size": 1,
+                    "flag": 1,
+                    "type": "bool"
+                },
+                {
+                    "offset": 152,
+                    "size": 1,
+                    "flag": 9,
+                    "type": "u8"
+                },
+                {
+                    "offset": 168,
+                    "size": 4,
+                    "flag": 9,
+                    "type": "i32"
+                },
+                {
+                    "offset": 172,
+                    "size": 4,
+                    "flag": 9,
+                    "type": "i32"
+                },
+                {
+                    "offset": 176,
+                    "size": 4,
+                    "flag": 9,
+                    "type": "i32"
+                },
+                {
+                    "offset": 180,
+                    "size": 4,
+                    "flag": 9,
+                    "type": "i32"
+                },
+                {
+                    "offset": 184,
+                    "size": 1,
+                    "flag": 2,
+                    "type": "u8"
+                },
+                {
+                    "offset": 0,
+                    "size": 0,
+                    "flag": 0,
+                    "type": "end"
+                }
+            ]
+        },
+        {
+            "VoxelId": 5,
+            "ClassName": "C_VoxelAnnounce",
+            "Value": 0,
+            "Send": false,
+            "Receive": true,
+            "MaxSend": 0,
+            "MaxReceive": 1,
+            "Info": [
+                {
+                    "offset": 152,
+                    "size": 1030,
+                    "flag": 9,
+                    "type": "struct_textbars"
+                },
+                {
+                    "offset": 156,
+                    "size": 202,
+                    "flag": 16,
+                    "type": "wstr"
+                },
+                {
+                    "offset": 362,
+                    "size": 202,
+                    "flag": 16,
+                    "type": "wstr"
+                },
+                {
+                    "offset": 568,
+                    "size": 202,
+                    "flag": 16,
+                    "type": "wstr"
+                },
+                {
+                    "offset": 774,
+                    "size": 202,
+                    "flag": 16,
+                    "type": "wstr"
+                },
+                {
+                    "offset": 980,
+                    "size": 202,
+                    "flag": 16,
+                    "type": "wstr"
+                },
+                {
+                    "offset": 0,
+                    "size": 0,
+                    "flag": 0,
+                    "type": "end"
+                }
+            ]
+        },
+        {
+            "VoxelId": 6,
+            "ClassName": "C_VoxelSwitch",
+            "Value": 2,
+            "Send": true,
+            "Receive": false,
+            "MaxSend": 5,
+            "MaxReceive": 0,
+            "Info": [
+                {
+                    "offset": 152,
+                    "size": 1,
+                    "flag": 1,
+                    "type": "bool"
+                },
+                {
+                    "offset": 153,
+                    "size": 1,
+                    "flag": 9,
+                    "type": "u8"
+                },
+                {
+                    "offset": 154,
+                    "size": 1,
+                    "flag": 2,
+                    "type": "u8"
+                },
+                {
+                    "offset": 0,
+                    "size": 0,
+                    "flag": 0,
+                    "type": "end"
+                }
+            ]
+        },
+        {
+            "VoxelId": 7,
+            "ClassName": "C_VoxelExit",
+            "Value": 0,
+            "Send": false,
+            "Receive": true,
+            "MaxSend": 0,
+            "MaxReceive": 1,
+            "Info": [
+                {
+                    "offset": 0,
+                    "size": 0,
+                    "flag": 0,
+                    "type": "end"
+                }
+            ]
+        },
+        {
+            "VoxelId": 8,
+            "ClassName": "C_VoxelBreakable",
+            "Value": 0,
+            "Send": false,
+            "Receive": true,
+            "MaxSend": 0,
+            "MaxReceive": 1,
+            "Info": [
+                {
+                    "offset": 152,
+                    "size": 1,
+                    "flag": 1,
+                    "type": "bool"
+                },
+                {
+                    "offset": 0,
+                    "size": 0,
+                    "flag": 0,
+                    "type": "end"
+                }
+            ]
+        },
+        {
+            "VoxelId": 9,
+            "ClassName": "C_VoxelAndGate",
+            "Value": 0,
+            "Send": true,
+            "Receive": true,
+            "MaxSend": 5,
+            "MaxReceive": 5,
+            "Info": [
+                {
+                    "offset": 152,
+                    "size": 5,
+                    "flag": 1,
+                    "type": "bool"
+                },
+                {
+                    "offset": 160,
+                    "size": 20,
+                    "flag": 1,
+                    "type": "bool"
+                },
+                {
+                    "offset": 0,
+                    "size": 0,
+                    "flag": 0,
+                    "type": "end"
+                }
+            ]
+        },
+        {
+            "VoxelId": 10,
+            "ClassName": "C_VoxelOrGate",
+            "Value": 0,
+            "Send": true,
+            "Receive": true,
+            "MaxSend": 5,
+            "MaxReceive": 5,
+            "Info": [
+                {
+                    "offset": 152,
+                    "size": 5,
+                    "flag": 1,
+                    "type": "bool"
+                },
+                {
+                    "offset": 160,
+                    "size": 20,
+                    "flag": 1,
+                    "type": "bool"
+                },
+                {
+                    "offset": 0,
+                    "size": 0,
+                    "flag": 0,
+                    "type": "end"
+                }
+            ]
+        },
+        {
+            "VoxelId": 11,
+            "ClassName": "C_VoxelNotGate",
+            "Value": 0,
+            "Send": true,
+            "Receive": true,
+            "MaxSend": 5,
+            "MaxReceive": 1,
+            "Info": [
+                {
+                    "offset": 152,
+                    "size": 1,
+                    "flag": 1,
+                    "type": "bool"
+                },
+                {
+                    "offset": 0,
+                    "size": 0,
+                    "flag": 0,
+                    "type": "end"
+                }
+            ]
+        },
+        {
+            "VoxelId": 12,
+            "ClassName": "C_VoxelTextboard",
+            "Value": 1,
+            "Send": false,
+            "Receive": false,
+            "MaxSend": 0,
+            "MaxReceive": 0,
+            "Info": [
+                {
+                    "offset": 152,
+                    "size": 282,
+                    "flag": 9,
+                    "type": "struct_textbars"
+                },
+                {
+                    "offset": 434,
+                    "size": 3,
+                    "flag": 9,
+                    "type": "blob"
+                },
+                {
+                    "offset": 437,
+                    "size": 3,
+                    "flag": 9,
+                    "type": "blob"
+                },
+                {
+                    "offset": 440,
+                    "size": 1,
+                    "flag": 9,
+                    "type": "u8"
+                },
+                {
+                    "offset": 152,
+                    "size": 282,
+                    "flag": 16,
+                    "type": "wstr"
+                },
+                {
+                    "offset": 0,
+                    "size": 0,
+                    "flag": 0,
+                    "type": "end"
+                }
+            ]
+        },
+        {
+            "VoxelId": 13,
+            "ClassName": "C_VoxelPiston",
+            "Value": 0,
+            "Send": false,
+            "Receive": true,
+            "MaxSend": 0,
+            "MaxReceive": 1,
+            "Info": [
+                {
+                    "offset": 152,
+                    "size": 1,
+                    "flag": 1,
+                    "type": "bool"
+                },
+                {
+                    "offset": 153,
+                    "size": 1,
+                    "flag": 9,
+                    "type": "u8"
+                },
+                {
+                    "offset": 154,
+                    "size": 1,
+                    "flag": 9,
+                    "type": "u8"
+                },
+                {
+                    "offset": 0,
+                    "size": 0,
+                    "flag": 0,
+                    "type": "end"
+                }
+            ]
+        },
+        {
+            "VoxelId": 14,
+            "ClassName": "C_VoxelPortal",
+            "Value": 1,
+            "Send": true,
+            "Receive": true,
+            "MaxSend": 5,
+            "MaxReceive": 5,
+            "Info": [
+                {
+                    "offset": 152,
+                    "size": 1,
+                    "flag": 9,
+                    "type": "u8"
+                },
+                {
+                    "offset": 0,
+                    "size": 0,
+                    "flag": 0,
+                    "type": "end"
+                }
+            ]
+        },
+        {
+            "VoxelId": 15,
+            "ClassName": "C_VoxelButton",
+            "Value": 1,
+            "Send": true,
+            "Receive": false,
+            "MaxSend": 5,
+            "MaxReceive": 0,
+            "Info": [
+                {
+                    "offset": 152,
+                    "size": 1,
+                    "flag": 2,
+                    "type": "u8"
+                },
+                {
+                    "offset": 153,
+                    "size": 1,
+                    "flag": 9,
+                    "type": "u8"
+                },
+                {
+                    "offset": 154,
+                    "size": 1,
+                    "flag": 2,
+                    "type": "u8"
+                },
+                {
+                    "offset": 0,
+                    "size": 0,
+                    "flag": 0,
+                    "type": "end"
+                }
+            ]
+        },
+        {
+            "VoxelId": 16,
+            "ClassName": "C_VoxelPressure",
+            "Value": 0,
+            "Send": true,
+            "Receive": false,
+            "MaxSend": 5,
+            "MaxReceive": 0,
+            "Info": [
+                {
+                    "offset": 152,
+                    "size": 1,
+                    "flag": 2,
+                    "type": "u8"
+                },
+                {
+                    "offset": 0,
+                    "size": 0,
+                    "flag": 0,
+                    "type": "end"
+                }
+            ]
+        },
+        {
+            "VoxelId": 17,
+            "ClassName": "C_VoxelLightOnOff",
+            "Value": 0,
+            "Send": false,
+            "Receive": true,
+            "MaxSend": 0,
+            "MaxReceive": 1,
+            "Info": [
+                {
+                    "offset": 152,
+                    "size": 1,
+                    "flag": 1,
+                    "type": "bool"
+                },
+                {
+                    "offset": 0,
+                    "size": 0,
+                    "flag": 0,
+                    "type": "end"
+                }
+            ]
+        },
+        {
+            "VoxelId": 18,
+            "ClassName": "C_VoxelOnceGate",
+            "Value": 0,
+            "Send": true,
+            "Receive": true,
+            "MaxSend": 5,
+            "MaxReceive": 1,
+            "Info": [
+                {
+                    "offset": 152,
+                    "size": 1,
+                    "flag": 1,
+                    "type": "bool"
+                },
+                {
+                    "offset": 0,
+                    "size": 0,
+                    "flag": 0,
+                    "type": "end"
+                }
+            ]
+        },
+        {
+            "VoxelId": 19,
+            "ClassName": "C_VoxelDelayGate",
+            "Value": 0,
+            "Send": true,
+            "Receive": true,
+            "MaxSend": 5,
+            "MaxReceive": 1,
+            "Info": [
+                {
+                    "offset": 152,
+                    "size": 1,
+                    "flag": 1,
+                    "type": "bool"
+                },
+                {
+                    "offset": 153,
+                    "size": 1,
+                    "flag": 2,
+                    "type": "u8"
+                },
+                {
+                    "offset": 156,
+                    "size": 4,
+                    "flag": 9,
+                    "type": "i32"
+                },
+                {
+                    "offset": 0,
+                    "size": 0,
+                    "flag": 0,
+                    "type": "end"
+                }
+            ]
+        },
+        {
+            "VoxelId": 20,
+            "ClassName": "C_VoxelBlinkGate",
+            "Value": 0,
+            "Send": true,
+            "Receive": true,
+            "MaxSend": 5,
+            "MaxReceive": 1,
+            "Info": [
+                {
+                    "offset": 152,
+                    "size": 1,
+                    "flag": 1,
+                    "type": "bool"
+                },
+                {
+                    "offset": 153,
+                    "size": 1,
+                    "flag": 2,
+                    "type": "u8"
+                },
+                {
+                    "offset": 156,
+                    "size": 4,
+                    "flag": 9,
+                    "type": "i32"
+                },
+                {
+                    "offset": 0,
+                    "size": 0,
+                    "flag": 0,
+                    "type": "end"
+                }
+            ]
+        },
+        {
+            "VoxelId": 21,
+            "ClassName": "C_VoxelRelayGate",
+            "Value": 0,
+            "Send": true,
+            "Receive": true,
+            "MaxSend": 5,
+            "MaxReceive": 1,
+            "Info": [
+                {
+                    "offset": 152,
+                    "size": 1,
+                    "flag": 1,
+                    "type": "bool"
+                },
+                {
+                    "offset": 0,
+                    "size": 0,
+                    "flag": 0,
+                    "type": "end"
+                }
+            ]
+        },
+        {
+            "VoxelId": 22,
+            "ClassName": "C_VoxelCustomDamage",
+            "Value": 0,
+            "Send": false,
+            "Receive": true,
+            "MaxSend": 0,
+            "MaxReceive": 1,
+            "Info": [
+                {
+                    "offset": 152,
+                    "size": 1,
+                    "flag": 1,
+                    "type": "bool"
+                },
+                {
+                    "offset": 154,
+                    "size": 2,
+                    "flag": 9,
+                    "type": "u16"
+                },
+                {
+                    "offset": 158,
+                    "size": 2,
+                    "flag": 9,
+                    "type": "u16"
+                },
+                {
+                    "offset": 0,
+                    "size": 0,
+                    "flag": 0,
+                    "type": "end"
+                }
+            ]
+        },
+        {
+            "VoxelId": 23,
+            "ClassName": "C_VoxelPush",
+            "Value": 2,
+            "Send": false,
+            "Receive": true,
+            "MaxSend": 0,
+            "MaxReceive": 1,
+            "Info": [
+                {
+                    "offset": 152,
+                    "size": 1,
+                    "flag": 1,
+                    "type": "bool"
+                },
+                {
+                    "offset": 153,
+                    "size": 1,
+                    "flag": 9,
+                    "type": "u8"
+                },
+                {
+                    "offset": 154,
+                    "size": 2,
+                    "flag": 9,
+                    "type": "u16"
+                },
+                {
+                    "offset": 156,
+                    "size": 1,
+                    "flag": 9,
+                    "type": "u8"
+                },
+                {
+                    "offset": 157,
+                    "size": 1,
+                    "flag": 9,
+                    "type": "u8"
+                },
+                {
+                    "offset": 0,
+                    "size": 0,
+                    "flag": 0,
+                    "type": "end"
+                }
+            ]
+        },
+        {
+            "VoxelId": 24,
+            "ClassName": "C_VoxelItemSpawn",
+            "Value": 2,
+            "Send": true,
+            "Receive": true,
+            "MaxSend": 5,
+            "MaxReceive": 1,
+            "Info": [
+                {
+                    "offset": 152,
+                    "size": 2,
+                    "flag": 9,
+                    "type": "u16"
+                },
+                {
+                    "offset": 154,
+                    "size": 1,
+                    "flag": 9,
+                    "type": "u8"
+                },
+                {
+                    "offset": 155,
+                    "size": 1,
+                    "flag": 1,
+                    "type": "bool"
+                },
+                {
+                    "offset": 156,
+                    "size": 4,
+                    "flag": 9,
+                    "type": "i32"
+                },
+                {
+                    "offset": 160,
+                    "size": 1,
+                    "flag": 1,
+                    "type": "bool"
+                },
+                {
+                    "offset": 0,
+                    "size": 0,
+                    "flag": 0,
+                    "type": "end"
+                }
+            ]
+        },
+        {
+            "VoxelId": 25,
+            "ClassName": "C_VoxelItemChecker",
+            "Value": 1,
+            "Send": true,
+            "Receive": false,
+            "MaxSend": 5,
+            "MaxReceive": 0,
+            "Info": [
+                {
+                    "offset": 152,
+                    "size": 1,
+                    "flag": 1,
+                    "type": "bool"
+                },
+                {
+                    "offset": 154,
+                    "size": 6,
+                    "flag": 9,
+                    "type": "blob"
+                },
+                {
+                    "offset": 160,
+                    "size": 1,
+                    "flag": 9,
+                    "type": "u8"
+                },
+                {
+                    "offset": 161,
+                    "size": 1,
+                    "flag": 9,
+                    "type": "u8"
+                },
+                {
+                    "offset": 0,
+                    "size": 0,
+                    "flag": 0,
+                    "type": "end"
+                }
+            ]
+        },
+        {
+            "VoxelId": 26,
+            "ClassName": "Unknown",
+            "Value": 0,
+            "Send": false,
+            "Receive": false,
+            "MaxSend": 0,
+            "MaxReceive": 0,
+            "Info": [
+                {
+                    "offset": 152,
+                    "size": 362,
+                    "flag": 9,
+                    "type": "struct_textbars"
+                },
+                {
+                    "offset": 152,
+                    "size": 362,
+                    "flag": 16,
+                    "type": "wstr"
+                },
+                {
+                    "offset": 0,
+                    "size": 0,
+                    "flag": 0,
+                    "type": "end"
+                }
+            ]
+        },
+        {
+            "VoxelId": 27,
+            "ClassName": "C_VoxelWeaponSpawner",
+            "Value": 1,
+            "Send": false,
+            "Receive": true,
+            "MaxSend": 0,
+            "MaxReceive": 1,
+            "Info": [
+                {
+                    "offset": 152,
+                    "size": 4,
+                    "flag": 9,
+                    "type": "i32"
+                },
+                {
+                    "offset": 156,
+                    "size": 4,
+                    "flag": 6,
+                    "type": "i32"
+                },
+                {
+                    "offset": 160,
+                    "size": 1,
+                    "flag": 9,
+                    "type": "u8"
+                },
+                {
+                    "offset": 161,
+                    "size": 1,
+                    "flag": 2,
+                    "type": "u8"
+                },
+                {
+                    "offset": 164,
+                    "size": 4,
+                    "flag": 9,
+                    "type": "i32"
+                },
+                {
+                    "offset": 168,
+                    "size": 1,
+                    "flag": 1,
+                    "type": "bool"
+                },
+                {
+                    "offset": 0,
+                    "size": 0,
+                    "flag": 0,
+                    "type": "end"
+                }
+            ]
+        },
+        {
+            "VoxelId": 28,
+            "ClassName": "C_VoxelWeaponRemover",
+            "Value": 0,
+            "Send": false,
+            "Receive": true,
+            "MaxSend": 0,
+            "MaxReceive": 1,
+            "Info": [
+                {
+                    "offset": 152,
+                    "size": 1,
+                    "flag": 1,
+                    "type": "bool"
+                },
+                {
+                    "offset": 0,
+                    "size": 0,
+                    "flag": 0,
+                    "type": "end"
+                }
+            ]
+        },
+        {
+            "VoxelId": 29,
+            "ClassName": "C_VoxelCountDown",
+            "Value": 1,
+            "Send": true,
+            "Receive": true,
+            "MaxSend": 5,
+            "MaxReceive": 1,
+            "Info": [
+                {
+                    "offset": 152,
+                    "size": 64,
+                    "flag": 9,
+                    "type": "struct_textbars"
+                },
+                {
+                    "offset": 216,
+                    "size": 4,
+                    "flag": 9,
+                    "type": "i32"
+                },
+                {
+                    "offset": 220,
+                    "size": 1,
+                    "flag": 1,
+                    "type": "bool"
+                },
+                {
+                    "offset": 152,
+                    "size": 64,
+                    "flag": 16,
+                    "type": "wstr"
+                },
+                {
+                    "offset": 0,
+                    "size": 0,
+                    "flag": 0,
+                    "type": "end"
+                }
+            ]
+        },
+        {
+            "VoxelId": 30,
+            "ClassName": "C_VoxelReadingComputer",
+            "Value": 0,
+            "Send": true,
+            "Receive": false,
+            "MaxSend": 5,
+            "MaxReceive": 0,
+            "Info": [
+                {
+                    "offset": 152,
+                    "size": 1,
+                    "flag": 1,
+                    "type": "bool"
+                },
+                {
+                    "offset": 154,
+                    "size": 1086,
+                    "flag": 9,
+                    "type": "struct_textbars"
+                },
+                {
+                    "offset": 1240,
+                    "size": 66,
+                    "flag": 9,
+                    "type": "struct_textbars"
+                },
+                {
+                    "offset": 1306,
+                    "size": 1,
+                    "flag": 9,
+                    "type": "u8"
+                },
+                {
+                    "offset": 154,
+                    "size": 362,
+                    "flag": 16,
+                    "type": "wstr"
+                },
+                {
+                    "offset": 516,
+                    "size": 362,
+                    "flag": 16,
+                    "type": "wstr"
+                },
+                {
+                    "offset": 878,
+                    "size": 362,
+                    "flag": 16,
+                    "type": "wstr"
+                },
+                {
+                    "offset": 1240,
+                    "size": 66,
+                    "flag": 16,
+                    "type": "wstr"
+                },
+                {
+                    "offset": 0,
+                    "size": 0,
+                    "flag": 0,
+                    "type": "end"
+                }
+            ]
+        },
+        {
+            "VoxelId": 31,
+            "ClassName": "Unknown",
+            "Value": 0,
+            "Send": false,
+            "Receive": false,
+            "MaxSend": 0,
+            "MaxReceive": 0,
+            "Info": [
+                {
+                    "offset": 152,
+                    "size": 1810,
+                    "flag": 9,
+                    "type": "struct_textbars"
+                },
+                {
+                    "offset": 152,
+                    "size": 362,
+                    "flag": 16,
+                    "type": "wstr"
+                },
+                {
+                    "offset": 514,
+                    "size": 362,
+                    "flag": 16,
+                    "type": "wstr"
+                },
+                {
+                    "offset": 876,
+                    "size": 362,
+                    "flag": 16,
+                    "type": "wstr"
+                },
+                {
+                    "offset": 1238,
+                    "size": 362,
+                    "flag": 16,
+                    "type": "wstr"
+                },
+                {
+                    "offset": 1600,
+                    "size": 362,
+                    "flag": 16,
+                    "type": "wstr"
+                },
+                {
+                    "offset": 0,
+                    "size": 0,
+                    "flag": 0,
+                    "type": "end"
+                }
+            ]
+        },
+        {
+            "VoxelId": 32,
+            "ClassName": "C_VoxelItemSynthesizer",
+            "Value": 0,
+            "Send": false,
+            "Receive": false,
+            "MaxSend": 0,
+            "MaxReceive": 0,
+            "Info": [
+                {
+                    "offset": 152,
+                    "size": 10,
+                    "flag": 9,
+                    "type": "blob"
+                },
+                {
+                    "offset": 162,
+                    "size": 2,
+                    "flag": 9,
+                    "type": "u16"
+                },
+                {
+                    "offset": 164,
+                    "size": 1,
+                    "flag": 9,
+                    "type": "u8"
+                },
+                {
+                    "offset": 0,
+                    "size": 0,
+                    "flag": 0,
+                    "type": "end"
+                }
+            ]
+        },
+        {
+            "VoxelId": 33,
+            "ClassName": "C_VoxelItemDisassembler",
+            "Value": 0,
+            "Send": false,
+            "Receive": false,
+            "MaxSend": 0,
+            "MaxReceive": 0,
+            "Info": [
+                {
+                    "offset": 152,
+                    "size": 2,
+                    "flag": 9,
+                    "type": "u16"
+                },
+                {
+                    "offset": 154,
+                    "size": 10,
+                    "flag": 9,
+                    "type": "blob"
+                },
+                {
+                    "offset": 164,
+                    "size": 1,
+                    "flag": 9,
+                    "type": "u8"
+                },
+                {
+                    "offset": 0,
+                    "size": 0,
+                    "flag": 0,
+                    "type": "end"
+                }
+            ]
+        },
+        {
+            "VoxelId": 34,
+            "ClassName": "C_VoxelC4Bomb",
+            "Value": 0,
+            "Send": true,
+            "Receive": false,
+            "MaxSend": 5,
+            "MaxReceive": 0,
+            "Info": [
+                {
+                    "offset": 152,
+                    "size": 1,
+                    "flag": 1,
+                    "type": "bool"
+                },
+                {
+                    "offset": 153,
+                    "size": 1,
+                    "flag": 2,
+                    "type": "u8"
+                },
+                {
+                    "offset": 154,
+                    "size": 7,
+                    "flag": 9,
+                    "type": "blob"
+                },
+                {
+                    "offset": 160,
+                    "size": 4,
+                    "flag": 9,
+                    "type": "i32"
+                },
+                {
+                    "offset": 0,
+                    "size": 0,
+                    "flag": 0,
+                    "type": "end"
+                }
+            ]
+        },
+        {
+            "VoxelId": 35,
+            "ClassName": "C_VoxelHitTarget",
+            "Value": 0,
+            "Send": true,
+            "Receive": true,
+            "MaxSend": 5,
+            "MaxReceive": 1,
+            "Info": [
+                {
+                    "offset": 152,
+                    "size": 4,
+                    "flag": 1,
+                    "type": "bool"
+                },
+                {
+                    "offset": 156,
+                    "size": 1,
+                    "flag": 9,
+                    "type": "u8"
+                },
+                {
+                    "offset": 0,
+                    "size": 0,
+                    "flag": 0,
+                    "type": "end"
+                }
+            ]
+        },
+        {
+            "VoxelId": 36,
+            "ClassName": "C_VoxelHitButton",
+            "Value": 0,
+            "Send": true,
+            "Receive": false,
+            "MaxSend": 5,
+            "MaxReceive": 0,
+            "Info": [
+                {
+                    "offset": 152,
+                    "size": 1,
+                    "flag": 2,
+                    "type": "u8"
+                },
+                {
+                    "offset": 0,
+                    "size": 0,
+                    "flag": 0,
+                    "type": "end"
+                }
+            ]
+        },
+        {
+            "VoxelId": 37,
+            "ClassName": "C_VoxelToggleGate",
+            "Value": 0,
+            "Send": true,
+            "Receive": true,
+            "MaxSend": 5,
+            "MaxReceive": 1,
+            "Info": [
+                {
+                    "offset": 152,
+                    "size": 1,
+                    "flag": 1,
+                    "type": "bool"
+                },
+                {
+                    "offset": 153,
+                    "size": 1,
+                    "flag": 1,
+                    "type": "bool"
+                },
+                {
+                    "offset": 154,
+                    "size": 1,
+                    "flag": 9,
+                    "type": "u8"
+                },
+                {
+                    "offset": 0,
+                    "size": 0,
+                    "flag": 0,
+                    "type": "end"
+                }
+            ]
+        },
+        {
+            "VoxelId": 38,
+            "ClassName": "C_VoxelMP3",
+            "Value": 1,
+            "Send": true,
+            "Receive": true,
+            "MaxSend": 1,
+            "MaxReceive": 1,
+            "Info": [
+                {
+                    "offset": 152,
+                    "size": 1,
+                    "flag": 2,
+                    "type": "u8"
+                },
+                {
+                    "offset": 156,
+                    "size": 4,
+                    "flag": 9,
+                    "type": "i32"
+                },
+                {
+                    "offset": 160,
+                    "size": 4,
+                    "flag": 9,
+                    "type": "i32"
+                },
+                {
+                    "offset": 164,
+                    "size": 1,
+                    "flag": 9,
+                    "type": "u8"
+                },
+                {
+                    "offset": 165,
+                    "size": 1,
+                    "flag": 2,
+                    "type": "u8"
+                },
+                {
+                    "offset": 0,
+                    "size": 0,
+                    "flag": 0,
+                    "type": "end"
+                }
+            ]
+        },
+        {
+            "VoxelId": 39,
+            "ClassName": "C_VoxelEmitSound",
+            "Value": 0,
+            "Send": false,
+            "Receive": true,
+            "MaxSend": 0,
+            "MaxReceive": 1,
+            "Info": [
+                {
+                    "offset": 152,
+                    "size": 1,
+                    "flag": 2,
+                    "type": "u8"
+                },
+                {
+                    "offset": 156,
+                    "size": 4,
+                    "flag": 9,
+                    "type": "i32"
+                },
+                {
+                    "offset": 0,
+                    "size": 0,
+                    "flag": 0,
+                    "type": "end"
+                }
+            ]
+        },
+        {
+            "VoxelId": 40,
+            "ClassName": "C_VoxelTransit",
+            "Value": 0,
+            "Send": false,
+            "Receive": false,
+            "MaxSend": 0,
+            "MaxReceive": 1,
+            "Info": [
+                {
+                    "offset": 160,
+                    "size": 1,
+                    "flag": 1,
+                    "type": "bool"
+                },
+                {
+                    "offset": 162,
+                    "size": 2,
+                    "flag": 5,
+                    "type": "u16"
+                },
+                {
+                    "offset": 164,
+                    "size": 1,
+                    "flag": 9,
+                    "type": "u8"
+                },
+                {
+                    "offset": 165,
+                    "size": 1,
+                    "flag": 9,
+                    "type": "u8"
+                },
+                {
+                    "offset": 0,
+                    "size": 0,
+                    "flag": 0,
+                    "type": "end"
+                }
+            ]
+        },
+        {
+            "VoxelId": 41,
+            "ClassName": "C_StudioWeaponSpawner",
+            "Value": 1,
+            "Send": false,
+            "Receive": true,
+            "MaxSend": 0,
+            "MaxReceive": 1,
+            "Info": [
+                {
+                    "offset": 152,
+                    "size": 4,
+                    "flag": 9,
+                    "type": "i32"
+                },
+                {
+                    "offset": 156,
+                    "size": 4,
+                    "flag": 6,
+                    "type": "i32"
+                },
+                {
+                    "offset": 160,
+                    "size": 1,
+                    "flag": 9,
+                    "type": "u8"
+                },
+                {
+                    "offset": 161,
+                    "size": 1,
+                    "flag": 2,
+                    "type": "u8"
+                },
+                {
+                    "offset": 164,
+                    "size": 4,
+                    "flag": 9,
+                    "type": "i32"
+                },
+                {
+                    "offset": 168,
+                    "size": 1,
+                    "flag": 1,
+                    "type": "bool"
+                },
+                {
+                    "offset": 0,
+                    "size": 0,
+                    "flag": 0,
+                    "type": "end"
+                }
+            ]
+        },
+        {
+            "VoxelId": 42,
+            "ClassName": "C_VoxelQuestNPC",
+            "Value": 0,
+            "Send": true,
+            "Receive": true,
+            "MaxSend": 5,
+            "MaxReceive": 1,
+            "Info": [
+                {
+                    "offset": 152,
+                    "size": 1,
+                    "flag": 9,
+                    "type": "u8"
+                },
+                {
+                    "offset": 153,
+                    "size": 1,
+                    "flag": 1,
+                    "type": "bool"
+                },
+                {
+                    "offset": 154,
+                    "size": 3620,
+                    "flag": 9,
+                    "type": "struct_textbars"
+                },
+                {
+                    "offset": 3774,
+                    "size": 1,
+                    "flag": 1,
+                    "type": "bool"
+                },
+                {
+                    "offset": 3775,
+                    "size": 1,
+                    "flag": 1,
+                    "type": "bool"
+                },
+                {
+                    "offset": 3776,
+                    "size": 1,
+                    "flag": 9,
+                    "type": "u8"
+                },
+                {
+                    "offset": 812,
+                    "size": 66,
+                    "flag": 16,
+                    "type": "wstr"
+                },
+                {
+                    "offset": 154,
+                    "size": 202,
+                    "flag": 16,
+                    "type": "wstr"
+                },
+                {
+                    "offset": 372,
+                    "size": 202,
+                    "flag": 16,
+                    "type": "wstr"
+                },
+                {
+                    "offset": 590,
+                    "size": 202,
+                    "flag": 16,
+                    "type": "wstr"
+                },
+                {
+                    "offset": 1536,
+                    "size": 66,
+                    "flag": 16,
+                    "type": "wstr"
+                },
+                {
+                    "offset": 878,
+                    "size": 202,
+                    "flag": 16,
+                    "type": "wstr"
+                },
+                {
+                    "offset": 1096,
+                    "size": 202,
+                    "flag": 16,
+                    "type": "wstr"
+                },
+                {
+                    "offset": 1314,
+                    "size": 202,
+                    "flag": 16,
+                    "type": "wstr"
+                },
+                {
+                    "offset": 2260,
+                    "size": 66,
+                    "flag": 16,
+                    "type": "wstr"
+                },
+                {
+                    "offset": 1602,
+                    "size": 202,
+                    "flag": 16,
+                    "type": "wstr"
+                },
+                {
+                    "offset": 1820,
+                    "size": 202,
+                    "flag": 16,
+                    "type": "wstr"
+                },
+                {
+                    "offset": 2038,
+                    "size": 202,
+                    "flag": 16,
+                    "type": "wstr"
+                },
+                {
+                    "offset": 2984,
+                    "size": 66,
+                    "flag": 16,
+                    "type": "wstr"
+                },
+                {
+                    "offset": 2326,
+                    "size": 202,
+                    "flag": 16,
+                    "type": "wstr"
+                },
+                {
+                    "offset": 2544,
+                    "size": 202,
+                    "flag": 16,
+                    "type": "wstr"
+                },
+                {
+                    "offset": 2762,
+                    "size": 202,
+                    "flag": 16,
+                    "type": "wstr"
+                },
+                {
+                    "offset": 3708,
+                    "size": 66,
+                    "flag": 16,
+                    "type": "wstr"
+                },
+                {
+                    "offset": 3050,
+                    "size": 202,
+                    "flag": 16,
+                    "type": "wstr"
+                },
+                {
+                    "offset": 3268,
+                    "size": 202,
+                    "flag": 16,
+                    "type": "wstr"
+                },
+                {
+                    "offset": 3486,
+                    "size": 202,
+                    "flag": 16,
+                    "type": "wstr"
+                },
+                {
+                    "offset": 0,
+                    "size": 0,
+                    "flag": 0,
+                    "type": "end"
+                }
+            ]
+        },
+        {
+            "VoxelId": 43,
+            "ClassName": "C_VoxelMonsterTarget",
+            "Value": 0,
+            "Send": true,
+            "Receive": true,
+            "MaxSend": 5,
+            "MaxReceive": 1,
+            "Info": [
+                {
+                    "offset": 152,
+                    "size": 1,
+                    "flag": 2,
+                    "type": "u8"
+                },
+                {
+                    "offset": 153,
+                    "size": 1,
+                    "flag": 2,
+                    "type": "u8"
+                },
+                {
+                    "offset": 156,
+                    "size": 4,
+                    "flag": 2,
+                    "type": "i32"
+                },
+                {
+                    "offset": 160,
+                    "size": 4,
+                    "flag": 9,
+                    "type": "i32"
+                },
+                {
+                    "offset": 0,
+                    "size": 0,
+                    "flag": 0,
+                    "type": "end"
+                }
+            ]
+        },
+        {
+            "VoxelId": 44,
+            "ClassName": "C_VoxelParticleEmitter",
+            "Value": 0,
+            "Send": false,
+            "Receive": true,
+            "MaxSend": 0,
+            "MaxReceive": 1,
+            "Info": [
+                {
+                    "offset": 152,
+                    "size": 1,
+                    "flag": 1,
+                    "type": "bool"
+                },
+                {
+                    "offset": 154,
+                    "size": 2,
+                    "flag": 9,
+                    "type": "u16"
+                },
+                {
+                    "offset": 156,
+                    "size": 2,
+                    "flag": 9,
+                    "type": "u16"
+                },
+                {
+                    "offset": 158,
+                    "size": 2,
+                    "flag": 9,
+                    "type": "u16"
+                },
+                {
+                    "offset": 160,
+                    "size": 2,
+                    "flag": 9,
+                    "type": "u16"
+                },
+                {
+                    "offset": 162,
+                    "size": 1,
+                    "flag": 9,
+                    "type": "u8"
+                },
+                {
+                    "offset": 164,
+                    "size": 2,
+                    "flag": 9,
+                    "type": "u16"
+                },
+                {
+                    "offset": 166,
+                    "size": 2,
+                    "flag": 9,
+                    "type": "u16"
+                },
+                {
+                    "offset": 168,
+                    "size": 2,
+                    "flag": 9,
+                    "type": "u16"
+                },
+                {
+                    "offset": 170,
+                    "size": 2,
+                    "flag": 9,
+                    "type": "u16"
+                },
+                {
+                    "offset": 172,
+                    "size": 2,
+                    "flag": 9,
+                    "type": "u16"
+                },
+                {
+                    "offset": 174,
+                    "size": 2,
+                    "flag": 9,
+                    "type": "u16"
+                },
+                {
+                    "offset": 176,
+                    "size": 2,
+                    "flag": 9,
+                    "type": "u16"
+                },
+                {
+                    "offset": 180,
+                    "size": 4,
+                    "flag": 9,
+                    "type": "i32"
+                },
+                {
+                    "offset": 184,
+                    "size": 4,
+                    "flag": 9,
+                    "type": "i32"
+                },
+                {
+                    "offset": 188,
+                    "size": 4,
+                    "flag": 9,
+                    "type": "i32"
+                },
+                {
+                    "offset": 192,
+                    "size": 4,
+                    "flag": 9,
+                    "type": "i32"
+                },
+                {
+                    "offset": 196,
+                    "size": 4,
+                    "flag": 9,
+                    "type": "i32"
+                },
+                {
+                    "offset": 200,
+                    "size": 4,
+                    "flag": 9,
+                    "type": "i32"
+                },
+                {
+                    "offset": 204,
+                    "size": 4,
+                    "flag": 9,
+                    "type": "i32"
+                },
+                {
+                    "offset": 208,
+                    "size": 4,
+                    "flag": 9,
+                    "type": "i32"
+                },
+                {
+                    "offset": 212,
+                    "size": 4,
+                    "flag": 9,
+                    "type": "i32"
+                },
+                {
+                    "offset": 216,
+                    "size": 4,
+                    "flag": 9,
+                    "type": "i32"
+                },
+                {
+                    "offset": 220,
+                    "size": 3,
+                    "flag": 9,
+                    "type": "blob"
+                },
+                {
+                    "offset": 223,
+                    "size": 3,
+                    "flag": 9,
+                    "type": "blob"
+                },
+                {
+                    "offset": 0,
+                    "size": 0,
+                    "flag": 0,
+                    "type": "end"
+                }
+            ]
+        },
+        {
+            "VoxelId": 45,
+            "ClassName": "C_VoxelReset",
+            "Value": 1,
+            "Send": false,
+            "Receive": true,
+            "MaxSend": 0,
+            "MaxReceive": 5,
+            "Info": [
+                {
+                    "offset": 152,
+                    "size": 1,
+                    "flag": 9,
+                    "type": "u8"
+                },
+                {
+                    "offset": 153,
+                    "size": 1,
+                    "flag": 9,
+                    "type": "u8"
+                },
+                {
+                    "offset": 156,
+                    "size": 4,
+                    "flag": 9,
+                    "type": "i32"
+                },
+                {
+                    "offset": 0,
+                    "size": 0,
+                    "flag": 0,
+                    "type": "end"
+                }
+            ]
+        },
+        {
+            "VoxelId": 46,
+            "ClassName": "C_VoxelRepeatableArea",
+            "Value": 1,
+            "Send": true,
+            "Receive": false,
+            "MaxSend": 5,
+            "MaxReceive": 0,
+            "Info": [
+                {
+                    "offset": 152,
+                    "size": 1,
+                    "flag": 2,
+                    "type": "u8"
+                },
+                {
+                    "offset": 0,
+                    "size": 0,
+                    "flag": 0,
+                    "type": "end"
+                }
+            ]
+        },
+        {
+            "VoxelId": 47,
+            "ClassName": "C_VoxelDamageField",
+            "Value": 0,
+            "Send": false,
+            "Receive": true,
+            "MaxSend": 0,
+            "MaxReceive": 1,
+            "Info": [
+                {
+                    "offset": 152,
+                    "size": 1,
+                    "flag": 1,
+                    "type": "bool"
+                },
+                {
+                    "offset": 156,
+                    "size": 4,
+                    "flag": 2,
+                    "type": "i32"
+                },
+                {
+                    "offset": 160,
+                    "size": 4,
+                    "flag": 9,
+                    "type": "i32"
+                },
+                {
+                    "offset": 164,
+                    "size": 4,
+                    "flag": 9,
+                    "type": "i32"
+                },
+                {
+                    "offset": 168,
+                    "size": 4,
+                    "flag": 9,
+                    "type": "i32"
+                },
+                {
+                    "offset": 0,
+                    "size": 0,
+                    "flag": 0,
+                    "type": "end"
+                }
+            ]
+        },
+        {
+            "VoxelId": 48,
+            "ClassName": "C_VoxelRandomRelayGate",
+            "Value": 0,
+            "Send": true,
+            "Receive": true,
+            "MaxSend": 5,
+            "MaxReceive": 1,
+            "Info": [
+                {
+                    "offset": 152,
+                    "size": 1,
+                    "flag": 1,
+                    "type": "bool"
+                },
+                {
+                    "offset": 156,
+                    "size": 4,
+                    "flag": 1,
+                    "type": "bool"
+                },
+                {
+                    "offset": 0,
+                    "size": 0,
+                    "flag": 0,
+                    "type": "end"
+                }
+            ]
+        },
+        {
+            "VoxelId": 49,
+            "ClassName": "C_VoxelAccountChecker",
+            "Value": 1,
+            "Send": true,
+            "Receive": false,
+            "MaxSend": 5,
+            "MaxReceive": 0,
+            "Info": [
+                {
+                    "offset": 152,
+                    "size": 1,
+                    "flag": 1,
+                    "type": "bool"
+                },
+                {
+                    "offset": 156,
+                    "size": 4,
+                    "flag": 9,
+                    "type": "i32"
+                },
+                {
+                    "offset": 160,
+                    "size": 1,
+                    "flag": 9,
+                    "type": "u8"
+                },
+                {
+                    "offset": 0,
+                    "size": 0,
+                    "flag": 0,
+                    "type": "end"
+                }
+            ]
+        },
+        {
+            "VoxelId": 50,
+            "ClassName": "C_VoxelItemSeller",
+            "Value": 0,
+            "Send": false,
+            "Receive": false,
+            "MaxSend": 0,
+            "MaxReceive": 0,
+            "Info": [
+                {
+                    "offset": 152,
+                    "size": 40,
+                    "flag": 9,
+                    "type": "blob"
+                },
+                {
+                    "offset": 0,
+                    "size": 0,
+                    "flag": 0,
+                    "type": "end"
+                }
+            ]
+        },
+        {
+            "VoxelId": 51,
+            "ClassName": "C_VoxelZombieSafetyZone",
+            "Value": 0,
+            "Send": false,
+            "Receive": false,
+            "MaxSend": 0,
+            "MaxReceive": 0,
+            "Info": [
+                {
+                    "offset": 0,
+                    "size": 0,
+                    "flag": 0,
+                    "type": "end"
+                }
+            ]
+        },
+        {
+            "VoxelId": 52,
+            "ClassName": "C_VoxelLinkExplo",
+            "Value": 0,
+            "Send": true,
+            "Receive": true,
+            "MaxSend": 5,
+            "MaxReceive": 1,
+            "Info": [
+                {
+                    "offset": 153,
+                    "size": 1,
+                    "flag": 1,
+                    "type": "bool"
+                },
+                {
+                    "offset": 152,
+                    "size": 1,
+                    "flag": 9,
+                    "type": "u8"
+                },
+                {
+                    "offset": 0,
+                    "size": 0,
+                    "flag": 0,
+                    "type": "end"
+                }
+            ]
+        },
+        {
+            "VoxelId": 53,
+            "ClassName": "C_VoxelHitExplo",
+            "Value": 0,
+            "Send": true,
+            "Receive": false,
+            "MaxSend": 5,
+            "MaxReceive": 0,
+            "Info": [
+                {
+                    "offset": 153,
+                    "size": 1,
+                    "flag": 1,
+                    "type": "bool"
+                },
+                {
+                    "offset": 152,
+                    "size": 1,
+                    "flag": 9,
+                    "type": "u8"
+                },
+                {
+                    "offset": 154,
+                    "size": 1,
+                    "flag": 1,
+                    "type": "bool"
+                },
+                {
+                    "offset": 0,
+                    "size": 0,
+                    "flag": 0,
+                    "type": "end"
+                }
+            ]
+        },
+        {
+            "VoxelId": 54,
+            "ClassName": "C_VoxelArea",
+            "Value": 1,
+            "Send": true,
+            "Receive": false,
+            "MaxSend": 5,
+            "MaxReceive": 0,
+            "Info": [
+                {
+                    "offset": 152,
+                    "size": 1,
+                    "flag": 1,
+                    "type": "bool"
+                },
+                {
+                    "offset": 0,
+                    "size": 0,
+                    "flag": 0,
+                    "type": "end"
+                }
+            ]
+        },
+        {
+            "VoxelId": 55,
+            "ClassName": "C_VoxelCoinFarm",
+            "Value": 0,
+            "Send": false,
+            "Receive": false,
+            "MaxSend": 0,
+            "MaxReceive": 0,
+            "Info": [
+                {
+                    "offset": 152,
+                    "size": 4,
+                    "flag": 9,
+                    "type": "i32"
+                },
+                {
+                    "offset": 156,
+                    "size": 4,
+                    "flag": 9,
+                    "type": "i32"
+                },
+                {
+                    "offset": 160,
+                    "size": 4,
+                    "flag": 2,
+                    "type": "i32"
+                },
+                {
+                    "offset": 0,
+                    "size": 0,
+                    "flag": 0,
+                    "type": "end"
+                }
+            ]
+        },
+        {
+            "VoxelId": 56,
+            "ClassName": "C_VoxelRandomNumberGenerator",
+            "Value": 0,
+            "Send": false,
+            "Receive": true,
+            "MaxSend": 0,
+            "MaxReceive": 1,
+            "Info": [
+                {
+                    "offset": 152,
+                    "size": 1,
+                    "flag": 9,
+                    "type": "u8"
+                },
+                {
+                    "offset": 156,
+                    "size": 4,
+                    "flag": 9,
+                    "type": "i32"
+                },
+                {
+                    "offset": 160,
+                    "size": 4,
+                    "flag": 9,
+                    "type": "i32"
+                },
+                {
+                    "offset": 0,
+                    "size": 0,
+                    "flag": 0,
+                    "type": "end"
+                }
+            ]
+        },
+        {
+            "VoxelId": 57,
+            "ClassName": "C_VoxelRandomNumberGenerator",
+            "Value": 0,
+            "Send": false,
+            "Receive": true,
+            "MaxSend": 0,
+            "MaxReceive": 1,
+            "Info": [
+                {
+                    "offset": 152,
+                    "size": 1,
+                    "flag": 9,
+                    "type": "u8"
+                },
+                {
+                    "offset": 156,
+                    "size": 4,
+                    "flag": 9,
+                    "type": "i32"
+                },
+                {
+                    "offset": 160,
+                    "size": 4,
+                    "flag": 9,
+                    "type": "i32"
+                },
+                {
+                    "offset": 0,
+                    "size": 0,
+                    "flag": 0,
+                    "type": "end"
+                }
+            ]
+        },
+        {
+            "VoxelId": 58,
+            "ClassName": "C_VoxelStoragePrivate",
+            "Value": 0,
+            "Send": false,
+            "Receive": false,
+            "MaxSend": 0,
+            "MaxReceive": 0,
+            "Info": [
+                {
+                    "offset": 200,
+                    "size": 64,
+                    "flag": 9,
+                    "type": "struct_textbars"
+                },
+                {
+                    "offset": 264,
+                    "size": 4,
+                    "flag": 9,
+                    "type": "i32"
+                },
+                {
+                    "offset": 268,
+                    "size": 4,
+                    "flag": 9,
+                    "type": "i32"
+                },
+                {
+                    "offset": 200,
+                    "size": 64,
+                    "flag": 16,
+                    "type": "wstr"
+                },
+                {
+                    "offset": 0,
+                    "size": 0,
+                    "flag": 0,
+                    "type": "end"
+                }
+            ]
+        },
+        {
+            "VoxelId": 59,
+            "ClassName": "C_VoxelStoragePublic",
+            "Value": 0,
+            "Send": false,
+            "Receive": false,
+            "MaxSend": 0,
+            "MaxReceive": 0,
+            "Info": [
+                {
+                    "offset": 152,
+                    "size": 4,
+                    "flag": 2,
+                    "type": "i32"
+                },
+                {
+                    "offset": 200,
+                    "size": 60,
+                    "flag": 2,
+                    "type": "blob"
+                },
+                {
+                    "offset": 0,
+                    "size": 0,
+                    "flag": 0,
+                    "type": "end"
+                }
+            ]
+        },
+        {
+            "VoxelId": 60,
+            "ClassName": "C_VoxelPartner",
+            "Value": 0,
+            "Send": true,
+            "Receive": true,
+            "MaxSend": 5,
+            "MaxReceive": 1,
+            "Info": [
+                {
+                    "offset": 152,
+                    "size": 1,
+                    "flag": 2,
+                    "type": "u8"
+                },
+                {
+                    "offset": 156,
+                    "size": 4,
+                    "flag": 9,
+                    "type": "i32"
+                },
+                {
+                    "offset": 160,
+                    "size": 4,
+                    "flag": 9,
+                    "type": "i32"
+                },
+                {
+                    "offset": 164,
+                    "size": 4,
+                    "flag": 1,
+                    "type": "bool"
+                },
+                {
+                    "offset": 0,
+                    "size": 0,
+                    "flag": 0,
+                    "type": "end"
+                }
+            ]
+        },
+        {
+            "VoxelId": 61,
+            "ClassName": "C_VoxelRockScissorPaper",
+            "Value": 0,
+            "Send": false,
+            "Receive": false,
+            "MaxSend": 0,
+            "MaxReceive": 0,
+            "Info": [
+                {
+                    "offset": 152,
+                    "size": 1,
+                    "flag": 9,
+                    "type": "u8"
+                },
+                {
+                    "offset": 156,
+                    "size": 4,
+                    "flag": 9,
+                    "type": "i32"
+                },
+                {
+                    "offset": 0,
+                    "size": 0,
+                    "flag": 0,
+                    "type": "end"
+                }
+            ]
+        },
+        {
+            "VoxelId": 62,
+            "ClassName": "C_VoxelCoinFlip",
+            "Value": 0,
+            "Send": false,
+            "Receive": false,
+            "MaxSend": 0,
+            "MaxReceive": 0,
+            "Info": [
+                {
+                    "offset": 152,
+                    "size": 1,
+                    "flag": 9,
+                    "type": "u8"
+                },
+                {
+                    "offset": 156,
+                    "size": 4,
+                    "flag": 9,
+                    "type": "i32"
+                },
+                {
+                    "offset": 0,
+                    "size": 0,
+                    "flag": 0,
+                    "type": "end"
+                }
+            ]
+        },
+        {
+            "VoxelId": 63,
+            "ClassName": "C_VoxelLottery",
+            "Value": 0,
+            "Send": false,
+            "Receive": false,
+            "MaxSend": 0,
+            "MaxReceive": 0,
+            "Info": [
+                {
+                    "offset": 152,
+                    "size": 4,
+                    "flag": 9,
+                    "type": "i32"
+                },
+                {
+                    "offset": 156,
+                    "size": 4,
+                    "flag": 9,
+                    "type": "i32"
+                },
+                {
+                    "offset": 168,
+                    "size": 24,
+                    "flag": 2,
+                    "type": "blob"
+                },
+                {
+                    "offset": 160,
+                    "size": 4,
+                    "flag": 2,
+                    "type": "i32"
+                },
+                {
+                    "offset": 164,
+                    "size": 4,
+                    "flag": 2,
+                    "type": "i32"
+                },
+                {
+                    "offset": 0,
+                    "size": 0,
+                    "flag": 0,
+                    "type": "end"
+                }
+            ]
+        },
+        {
+            "VoxelId": 64,
+            "ClassName": "C_VoxelGravityArea",
+            "Value": 0,
+            "Send": false,
+            "Receive": true,
+            "MaxSend": 0,
+            "MaxReceive": 5,
+            "Info": [
+                {
+                    "offset": 152,
+                    "size": 1,
+                    "flag": 1,
+                    "type": "bool"
+                },
+                {
+                    "offset": 156,
+                    "size": 4,
+                    "flag": 9,
+                    "type": "i32"
+                },
+                {
+                    "offset": 0,
+                    "size": 0,
+                    "flag": 0,
+                    "type": "end"
+                }
+            ]
+        },
+        {
+            "VoxelId": 65,
+            "ClassName": "C_VoxelPushWithFixedPitch",
+            "Value": 2,
+            "Send": false,
+            "Receive": false,
+            "MaxSend": 0,
+            "MaxReceive": 0,
+            "Info": [
+                {
+                    "offset": 152,
+                    "size": 2,
+                    "flag": 9,
+                    "type": "u16"
+                },
+                {
+                    "offset": 0,
+                    "size": 0,
+                    "flag": 0,
+                    "type": "end"
+                }
+            ]
+        },
+        {
+            "VoxelId": 66,
+            "ClassName": "C_VoxelXorGate",
+            "Value": 0,
+            "Send": true,
+            "Receive": true,
+            "MaxSend": 5,
+            "MaxReceive": 5,
+            "Info": [
+                {
+                    "offset": 152,
+                    "size": 5,
+                    "flag": 1,
+                    "type": "bool"
+                },
+                {
+                    "offset": 160,
+                    "size": 20,
+                    "flag": 1,
+                    "type": "bool"
+                },
+                {
+                    "offset": 0,
+                    "size": 0,
+                    "flag": 0,
+                    "type": "end"
+                }
+            ]
+        },
+        {
+            "VoxelId": 67,
+            "ClassName": "C_VoxelSoccerBallSpawn",
+            "Value": 0,
+            "Send": false,
+            "Receive": true,
+            "MaxSend": 0,
+            "MaxReceive": 1,
+            "Info": [
+                {
+                    "offset": 152,
+                    "size": 1,
+                    "flag": 1,
+                    "type": "bool"
+                },
+                {
+                    "offset": 153,
+                    "size": 1,
+                    "flag": 2,
+                    "type": "u8"
+                },
+                {
+                    "offset": 0,
+                    "size": 0,
+                    "flag": 0,
+                    "type": "end"
+                }
+            ]
+        },
+        {
+            "VoxelId": 68,
+            "ClassName": "C_VoxelSoccerGoalNet",
+            "Value": 0,
+            "Send": true,
+            "Receive": false,
+            "MaxSend": 5,
+            "MaxReceive": 0,
+            "Info": [
+                {
+                    "offset": 152,
+                    "size": 1,
+                    "flag": 2,
+                    "type": "u8"
+                },
+                {
+                    "offset": 164,
+                    "size": 1,
+                    "flag": 9,
+                    "type": "u8"
+                },
+                {
+                    "offset": 156,
+                    "size": 8,
+                    "flag": 9,
+                    "type": "blob"
+                },
+                {
+                    "offset": 0,
+                    "size": 0,
+                    "flag": 0,
+                    "type": "end"
+                }
+            ]
+        },
+        {
+            "VoxelId": 69,
+            "ClassName": "C_VoxelPlayerChecker",
+            "Value": 0,
+            "Send": false,
+            "Receive": false,
+            "MaxSend": 0,
+            "MaxReceive": 0,
+            "Info": [
+                {
+                    "offset": 152,
+                    "size": 4,
+                    "flag": 9,
+                    "type": "i32"
+                },
+                {
+                    "offset": 0,
+                    "size": 0,
+                    "flag": 0,
+                    "type": "end"
+                }
+            ]
+        },
+        {
+            "VoxelId": 70,
+            "ClassName": "C_VoxelEscapeGoal",
+            "Value": 0,
+            "Send": true,
+            "Receive": true,
+            "MaxSend": 1,
+            "MaxReceive": 1,
+            "Info": [
+                {
+                    "offset": 156,
+                    "size": 64,
+                    "flag": 9,
+                    "type": "struct_textbars"
+                },
+                {
+                    "offset": 152,
+                    "size": 4,
+                    "flag": 9,
+                    "type": "i32"
+                },
+                {
+                    "offset": 220,
+                    "size": 4,
+                    "flag": 2,
+                    "type": "i32"
+                },
+                {
+                    "offset": 156,
+                    "size": 64,
+                    "flag": 16,
+                    "type": "wstr"
+                },
+                {
+                    "offset": 0,
+                    "size": 0,
+                    "flag": 0,
+                    "type": "end"
+                }
+            ]
+        },
+        {
+            "VoxelId": 71,
+            "ClassName": "C_VoxelSpikeTrap",
+            "Value": 0,
+            "Send": false,
+            "Receive": true,
+            "MaxSend": 0,
+            "MaxReceive": 1,
+            "Info": [
+                {
+                    "offset": 152,
+                    "size": 1,
+                    "flag": 1,
+                    "type": "bool"
+                },
+                {
+                    "offset": 161,
+                    "size": 1,
+                    "flag": 2,
+                    "type": "u8"
+                },
+                {
+                    "offset": 154,
+                    "size": 2,
+                    "flag": 9,
+                    "type": "u16"
+                },
+                {
+                    "offset": 0,
+                    "size": 0,
+                    "flag": 0,
+                    "type": "end"
+                }
+            ]
+        },
+        {
+            "VoxelId": 72,
+            "ClassName": "C_VoxelPendulumBlade",
+            "Value": 0,
+            "Send": false,
+            "Receive": true,
+            "MaxSend": 0,
+            "MaxReceive": 1,
+            "Info": [
+                {
+                    "offset": 152,
+                    "size": 1,
+                    "flag": 1,
+                    "type": "bool"
+                },
+                {
+                    "offset": 154,
+                    "size": 2,
+                    "flag": 9,
+                    "type": "u16"
+                },
+                {
+                    "offset": 0,
+                    "size": 0,
+                    "flag": 0,
+                    "type": "end"
+                }
+            ]
+        },
+        {
+            "VoxelId": 73,
+            "ClassName": "C_VoxelSpinningBlade",
+            "Value": 0,
+            "Send": false,
+            "Receive": true,
+            "MaxSend": 0,
+            "MaxReceive": 1,
+            "Info": [
+                {
+                    "offset": 152,
+                    "size": 1,
+                    "flag": 1,
+                    "type": "bool"
+                },
+                {
+                    "offset": 154,
+                    "size": 2,
+                    "flag": 9,
+                    "type": "u16"
+                },
+                {
+                    "offset": 0,
+                    "size": 0,
+                    "flag": 0,
+                    "type": "end"
+                }
+            ]
+        },
+        {
+            "VoxelId": 74,
+            "ClassName": "C_VoxelFallingSpike",
+            "Value": 1,
+            "Send": false,
+            "Receive": true,
+            "MaxSend": 0,
+            "MaxReceive": 1,
+            "Info": [
+                {
+                    "offset": 160,
+                    "size": 1,
+                    "flag": 1,
+                    "type": "bool"
+                },
+                {
+                    "offset": 0,
+                    "size": 0,
+                    "flag": 0,
+                    "type": "end"
+                }
+            ]
+        },
+        {
+            "VoxelId": 75,
+            "ClassName": "C_VoxelSpikePiston",
+            "Value": 0,
+            "Send": false,
+            "Receive": true,
+            "MaxSend": 0,
+            "MaxReceive": 1,
+            "Info": [
+                {
+                    "offset": 152,
+                    "size": 1,
+                    "flag": 1,
+                    "type": "bool"
+                },
+                {
+                    "offset": 160,
+                    "size": 2,
+                    "flag": 9,
+                    "type": "u16"
+                },
+                {
+                    "offset": 153,
+                    "size": 1,
+                    "flag": 9,
+                    "type": "u8"
+                },
+                {
+                    "offset": 0,
+                    "size": 0,
+                    "flag": 0,
+                    "type": "end"
+                }
+            ]
+        },
+        {
+            "VoxelId": 76,
+            "ClassName": "C_VoxelItemShop",
+            "Value": 1,
+            "Send": false,
+            "Receive": false,
+            "MaxSend": 0,
+            "MaxReceive": 0,
+            "Info": [
+                {
+                    "offset": 152,
+                    "size": 60,
+                    "flag": 9,
+                    "type": "blob"
+                },
+                {
+                    "offset": 0,
+                    "size": 0,
+                    "flag": 0,
+                    "type": "end"
+                }
+            ]
+        },
+        {
+            "VoxelId": 77,
+            "ClassName": "C_VoxelArrowTrap",
+            "Value": 0,
+            "Send": false,
+            "Receive": true,
+            "MaxSend": 0,
+            "MaxReceive": 1,
+            "Info": [
+                {
+                    "offset": 152,
+                    "size": 1,
+                    "flag": 1,
+                    "type": "bool"
+                },
+                {
+                    "offset": 154,
+                    "size": 2,
+                    "flag": 9,
+                    "type": "u16"
+                },
+                {
+                    "offset": 0,
+                    "size": 0,
+                    "flag": 0,
+                    "type": "end"
+                }
+            ]
+        },
+        {
+            "VoxelId": 78,
+            "ClassName": "C_VoxelFlameTrap",
+            "Value": 0,
+            "Send": false,
+            "Receive": true,
+            "MaxSend": 0,
+            "MaxReceive": 1,
+            "Info": [
+                {
+                    "offset": 152,
+                    "size": 1,
+                    "flag": 1,
+                    "type": "bool"
+                },
+                {
+                    "offset": 154,
+                    "size": 2,
+                    "flag": 9,
+                    "type": "u16"
+                },
+                {
+                    "offset": 156,
+                    "size": 2,
+                    "flag": 9,
+                    "type": "u16"
+                },
+                {
+                    "offset": 0,
+                    "size": 0,
+                    "flag": 0,
+                    "type": "end"
+                }
+            ]
+        },
+        {
+            "VoxelId": 79,
+            "ClassName": "C_VoxelSpikeWall",
+            "Value": 0,
+            "Send": false,
+            "Receive": false,
+            "MaxSend": 0,
+            "MaxReceive": 1,
+            "Info": [
+                {
+                    "offset": 160,
+                    "size": 1,
+                    "flag": 1,
+                    "type": "bool"
+                },
+                {
+                    "offset": 161,
+                    "size": 1,
+                    "flag": 9,
+                    "type": "u8"
+                },
+                {
+                    "offset": 162,
+                    "size": 1,
+                    "flag": 9,
+                    "type": "u8"
+                },
+                {
+                    "offset": 0,
+                    "size": 0,
+                    "flag": 0,
+                    "type": "end"
+                }
+            ]
+        },
+        {
+            "VoxelId": 80,
+            "ClassName": "C_VoxelGuide",
+            "Value": 0,
+            "Send": false,
+            "Receive": true,
+            "MaxSend": 0,
+            "MaxReceive": 1,
+            "Info": [
+                {
+                    "offset": 152,
+                    "size": 1,
+                    "flag": 1,
+                    "type": "bool"
+                },
+                {
+                    "offset": 153,
+                    "size": 1,
+                    "flag": 9,
+                    "type": "u8"
+                },
+                {
+                    "offset": 154,
+                    "size": 3,
+                    "flag": 9,
+                    "type": "blob"
+                },
+                {
+                    "offset": 0,
+                    "size": 0,
+                    "flag": 0,
+                    "type": "end"
+                }
+            ]
+        },
+        {
+            "VoxelId": 81,
+            "ClassName": "C_VoxelHealArea",
+            "Value": 0,
+            "Send": false,
+            "Receive": true,
+            "MaxSend": 0,
+            "MaxReceive": 1,
+            "Info": [
+                {
+                    "offset": 152,
+                    "size": 1,
+                    "flag": 1,
+                    "type": "bool"
+                },
+                {
+                    "offset": 156,
+                    "size": 4,
+                    "flag": 9,
+                    "type": "i32"
+                },
+                {
+                    "offset": 160,
+                    "size": 4,
+                    "flag": 9,
+                    "type": "i32"
+                },
+                {
+                    "offset": 164,
+                    "size": 4,
+                    "flag": 9,
+                    "type": "i32"
+                },
+                {
+                    "offset": 0,
+                    "size": 0,
+                    "flag": 0,
+                    "type": "end"
+                }
+            ]
+        },
+        {
+            "VoxelId": 82,
+            "ClassName": "C_VoxelMonsterBossSpawner_ProtoPhobos",
+            "Value": 2,
+            "Send": true,
+            "Receive": true,
+            "MaxSend": 5,
+            "MaxReceive": 1,
+            "Info": [
+                {
+                    "offset": 160,
+                    "size": 4,
+                    "flag": 2,
+                    "type": "i32"
+                },
+                {
+                    "offset": 164,
+                    "size": 1,
+                    "flag": 1,
+                    "type": "bool"
+                },
+                {
+                    "offset": 152,
+                    "size": 1,
+                    "flag": 9,
+                    "type": "u8"
+                },
+                {
+                    "offset": 168,
+                    "size": 4,
+                    "flag": 9,
+                    "type": "i32"
+                },
+                {
+                    "offset": 172,
+                    "size": 4,
+                    "flag": 9,
+                    "type": "i32"
+                },
+                {
+                    "offset": 180,
+                    "size": 4,
+                    "flag": 9,
+                    "type": "i32"
+                },
+                {
+                    "offset": 192,
+                    "size": 4,
+                    "flag": 9,
+                    "type": "i32"
+                },
+                {
+                    "offset": 196,
+                    "size": 4,
+                    "flag": 9,
+                    "type": "i32"
+                },
+                {
+                    "offset": 200,
+                    "size": 4,
+                    "flag": 9,
+                    "type": "i32"
+                },
+                {
+                    "offset": 204,
+                    "size": 4,
+                    "flag": 9,
+                    "type": "i32"
+                },
+                {
+                    "offset": 208,
+                    "size": 4,
+                    "flag": 9,
+                    "type": "i32"
+                },
+                {
+                    "offset": 212,
+                    "size": 4,
+                    "flag": 9,
+                    "type": "i32"
+                },
+                {
+                    "offset": 0,
+                    "size": 0,
+                    "flag": 0,
+                    "type": "end"
+                }
+            ]
+        },
+        {
+            "VoxelId": 83,
+            "ClassName": "C_VoxelWeaponBox",
+            "Value": 1,
+            "Send": false,
+            "Receive": true,
+            "MaxSend": 0,
+            "MaxReceive": 1,
+            "Info": [
+                {
+                    "offset": 152,
+                    "size": 1,
+                    "flag": 1,
+                    "type": "bool"
+                },
+                {
+                    "offset": 156,
+                    "size": 4,
+                    "flag": 9,
+                    "type": "i32"
+                },
+                {
+                    "offset": 160,
+                    "size": 1,
+                    "flag": 9,
+                    "type": "u8"
+                },
+                {
+                    "offset": 0,
+                    "size": 0,
+                    "flag": 0,
+                    "type": "end"
+                }
+            ]
+        },
+        {
+            "VoxelId": 84,
+            "ClassName": "C_VoxelScriptTrigger",
+            "Value": 0,
+            "Send": true,
+            "Receive": false,
+            "MaxSend": 5,
+            "MaxReceive": 0,
+            "Info": [
+                {
+                    "offset": 152,
+                    "size": 1,
+                    "flag": 2,
+                    "type": "u8"
+                },
+                {
+                    "offset": 153,
+                    "size": 32,
+                    "flag": 9,
+                    "type": "blob"
+                },
+                {
+                    "offset": 0,
+                    "size": 0,
+                    "flag": 0,
+                    "type": "end"
+                }
+            ]
+        },
+        {
+            "VoxelId": 85,
+            "ClassName": "C_VoxelScriptCaller",
+            "Value": 1,
+            "Send": false,
+            "Receive": true,
+            "MaxSend": 0,
+            "MaxReceive": 1,
+            "Info": [
+                {
+                    "offset": 152,
+                    "size": 32,
+                    "flag": 9,
+                    "type": "blob"
+                },
+                {
+                    "offset": 184,
+                    "size": 32,
+                    "flag": 9,
+                    "type": "blob"
+                },
+                {
+                    "offset": 0,
+                    "size": 0,
+                    "flag": 0,
+                    "type": "end"
+                }
+            ]
+        },
+        {
+            "VoxelId": 86,
+            "ClassName": "C_VoxelRandomProp",
+            "Value": 1,
+            "Send": false,
+            "Receive": true,
+            "MaxSend": 0,
+            "MaxReceive": 1,
+            "Info": [
+                {
+                    "offset": 152,
+                    "size": 1,
+                    "flag": 1,
+                    "type": "bool"
+                },
+                {
+                    "offset": 156,
+                    "size": 4,
+                    "flag": 2,
+                    "type": "i32"
+                },
+                {
+                    "offset": 160,
+                    "size": 2,
+                    "flag": 9,
+                    "type": "u16"
+                },
+                {
+                    "offset": 162,
+                    "size": 2,
+                    "flag": 9,
+                    "type": "u16"
+                },
+                {
+                    "offset": 164,
+                    "size": 2,
+                    "flag": 9,
+                    "type": "u16"
+                },
+                {
+                    "offset": 166,
+                    "size": 2,
+                    "flag": 9,
+                    "type": "u16"
+                },
+                {
+                    "offset": 168,
+                    "size": 2,
+                    "flag": 9,
+                    "type": "u16"
+                },
+                {
+                    "offset": 170,
+                    "size": 2,
+                    "flag": 9,
+                    "type": "u16"
+                },
+                {
+                    "offset": 172,
+                    "size": 2,
+                    "flag": 9,
+                    "type": "u16"
+                },
+                {
+                    "offset": 0,
+                    "size": 0,
+                    "flag": 0,
+                    "type": "end"
+                }
+            ]
+        },
+        {
+            "VoxelId": 87,
+            "ClassName": "C_VoxelC4TargetArea",
+            "Value": 1,
+            "Send": false,
+            "Receive": true,
+            "MaxSend": 0,
+            "MaxReceive": 1,
+            "Info": [
+                {
+                    "offset": 152,
+                    "size": 2,
+                    "flag": 9,
+                    "type": "u16"
+                },
+                {
+                    "offset": 154,
+                    "size": 1,
+                    "flag": 9,
+                    "type": "u8"
+                },
+                {
+                    "offset": 156,
+                    "size": 2,
+                    "flag": 9,
+                    "type": "u16"
+                },
+                {
+                    "offset": 158,
+                    "size": 2,
+                    "flag": 9,
+                    "type": "u16"
+                },
+                {
+                    "offset": 160,
+                    "size": 2,
+                    "flag": 9,
+                    "type": "u16"
+                },
+                {
+                    "offset": 162,
+                    "size": 1,
+                    "flag": 9,
+                    "type": "u8"
+                },
+                {
+                    "offset": 163,
+                    "size": 1,
+                    "flag": 9,
+                    "type": "u8"
+                },
+                {
+                    "offset": 0,
+                    "size": 0,
+                    "flag": 0,
+                    "type": "end"
+                }
+            ]
+        },
+        {
+            "VoxelId": 88,
+            "ClassName": "C_VoxelBuyZone",
+            "Value": 1,
+            "Send": false,
+            "Receive": true,
+            "MaxSend": 0,
+            "MaxReceive": 1,
+            "Info": [
+                {
+                    "offset": 152,
+                    "size": 2,
+                    "flag": 9,
+                    "type": "u16"
+                },
+                {
+                    "offset": 154,
+                    "size": 2,
+                    "flag": 9,
+                    "type": "u16"
+                },
+                {
+                    "offset": 156,
+                    "size": 1,
+                    "flag": 9,
+                    "type": "u8"
+                },
+                {
+                    "offset": 157,
+                    "size": 1,
+                    "flag": 2,
+                    "type": "u8"
+                },
+                {
+                    "offset": 0,
+                    "size": 0,
+                    "flag": 0,
+                    "type": "end"
+                }
+            ]
+        },
+        {
+            "VoxelId": 89,
+            "ClassName": "C_VoxelRankingBoard",
+            "Value": 2,
+            "Send": false,
+            "Receive": false,
+            "MaxSend": 0,
+            "MaxReceive": 0,
+            "Info": [
+                {
+                    "offset": 152,
+                    "size": 1,
+                    "flag": 9,
+                    "type": "u8"
+                },
+                {
+                    "offset": 0,
+                    "size": 0,
+                    "flag": 0,
+                    "type": "end"
+                }
+            ]
+        },
+        {
+            "VoxelId": 90,
+            "ClassName": "C_VoxelGameSaveTrash",
+            "Value": 1,
+            "Send": false,
+            "Receive": false,
+            "MaxSend": 0,
+            "MaxReceive": 0,
+            "Info": [
+                {
+                    "offset": 0,
+                    "size": 0,
+                    "flag": 0,
+                    "type": "end"
+                }
+            ]
+        },
+        {
+            "VoxelId": 91,
+            "ClassName": "C_VoxelSelectRandomProp",
+            "Value": 1,
+            "Send": false,
+            "Receive": true,
+            "MaxSend": 0,
+            "MaxReceive": 1,
+            "Info": [
+                {
+                    "offset": 152,
+                    "size": 1,
+                    "flag": 1,
+                    "type": "bool"
+                },
+                {
+                    "offset": 156,
+                    "size": 4,
+                    "flag": 2,
+                    "type": "i32"
+                },
+                {
+                    "offset": 160,
+                    "size": 2,
+                    "flag": 9,
+                    "type": "u16"
+                },
+                {
+                    "offset": 162,
+                    "size": 2,
+                    "flag": 2,
+                    "type": "u16"
+                },
+                {
+                    "offset": 164,
+                    "size": 2,
+                    "flag": 2,
+                    "type": "u16"
+                },
+                {
+                    "offset": 166,
+                    "size": 2,
+                    "flag": 2,
+                    "type": "u16"
+                },
+                {
+                    "offset": 168,
+                    "size": 2,
+                    "flag": 2,
+                    "type": "u16"
+                },
+                {
+                    "offset": 170,
+                    "size": 2,
+                    "flag": 2,
+                    "type": "u16"
+                },
+                {
+                    "offset": 172,
+                    "size": 2,
+                    "flag": 2,
+                    "type": "u16"
+                },
+                {
+                    "offset": 176,
+                    "size": 40,
+                    "flag": 9,
+                    "type": "blob"
+                },
+                {
+                    "offset": 0,
+                    "size": 0,
+                    "flag": 0,
+                    "type": "end"
+                }
+            ]
+        },
+        {
+            "VoxelId": 92,
+            "ClassName": "C_VoxelSupportHistory",
+            "Value": 0,
+            "Send": false,
+            "Receive": false,
+            "MaxSend": 0,
+            "MaxReceive": 0,
+            "Info": [
+                {
+                    "offset": 0,
+                    "size": 0,
+                    "flag": 0,
+                    "type": "end"
+                }
+            ]
+        },
+        {
+            "VoxelId": 93,
+            "ClassName": "C_VoxelShelterResource",
+            "Value": 1,
+            "Send": false,
+            "Receive": false,
+            "MaxSend": 0,
+            "MaxReceive": 0,
+            "Info": [
+                {
+                    "offset": 152,
+                    "size": 2,
+                    "flag": 9,
+                    "type": "u16"
+                },
+                {
+                    "offset": 154,
+                    "size": 2,
+                    "flag": 9,
+                    "type": "u16"
+                },
+                {
+                    "offset": 156,
+                    "size": 2,
+                    "flag": 9,
+                    "type": "u16"
+                },
+                {
+                    "offset": 0,
+                    "size": 0,
+                    "flag": 0,
+                    "type": "end"
+                }
+            ]
+        },
+        {
+            "VoxelId": 94,
+            "ClassName": "C_VoxelShelterResourceDeco",
+            "Value": 1,
+            "Send": false,
+            "Receive": false,
+            "MaxSend": 0,
+            "MaxReceive": 0,
+            "Info": [
+                {
+                    "offset": 152,
+                    "size": 2,
+                    "flag": 9,
+                    "type": "u16"
+                },
+                {
+                    "offset": 154,
+                    "size": 2,
+                    "flag": 9,
+                    "type": "u16"
+                },
+                {
+                    "offset": 156,
+                    "size": 2,
+                    "flag": 9,
+                    "type": "u16"
+                },
+                {
+                    "offset": 160,
+                    "size": 1,
+                    "flag": 9,
+                    "type": "u8"
+                },
+                {
+                    "offset": 164,
+                    "size": 4,
+                    "flag": 2,
+                    "type": "i32"
+                },
+                {
+                    "offset": 168,
+                    "size": 1,
+                    "flag": 9,
+                    "type": "u8"
+                },
+                {
+                    "offset": 170,
+                    "size": 40,
+                    "flag": 9,
+                    "type": "blob"
+                },
+                {
+                    "offset": 0,
+                    "size": 0,
+                    "flag": 0,
+                    "type": "end"
+                }
+            ]
+        },
+        {
+            "VoxelId": 95,
+            "ClassName": "C_VoxelShComnTower",
+            "Value": 1,
+            "Send": false,
+            "Receive": false,
+            "MaxSend": 0,
+            "MaxReceive": 0,
+            "Info": [
+                {
+                    "offset": 156,
+                    "size": 2,
+                    "flag": 1,
+                    "type": "bool"
+                },
+                {
+                    "offset": 158,
+                    "size": 2,
+                    "flag": 1,
+                    "type": "bool"
+                },
+                {
+                    "offset": 160,
+                    "size": 2,
+                    "flag": 1,
+                    "type": "bool"
+                },
+                {
+                    "offset": 164,
+                    "size": 4,
+                    "flag": 1,
+                    "type": "bool"
+                },
+                {
+                    "offset": 168,
+                    "size": 1,
+                    "flag": 1,
+                    "type": "bool"
+                },
+                {
+                    "offset": 0,
+                    "size": 0,
+                    "flag": 0,
+                    "type": "end"
+                }
+            ]
+        },
+        {
+            "VoxelId": 96,
+            "ClassName": "C_VoxelMainShelter",
+            "Value": 1,
+            "Send": false,
+            "Receive": false,
+            "MaxSend": 0,
+            "MaxReceive": 0,
+            "Info": [
+                {
+                    "offset": 156,
+                    "size": 2,
+                    "flag": 1,
+                    "type": "bool"
+                },
+                {
+                    "offset": 158,
+                    "size": 2,
+                    "flag": 1,
+                    "type": "bool"
+                },
+                {
+                    "offset": 164,
+                    "size": 4,
+                    "flag": 1,
+                    "type": "bool"
+                },
+                {
+                    "offset": 168,
+                    "size": 1,
+                    "flag": 1,
+                    "type": "bool"
+                },
+                {
+                    "offset": 176,
+                    "size": 12,
+                    "flag": 1,
+                    "type": "bool"
+                },
+                {
+                    "offset": 0,
+                    "size": 0,
+                    "flag": 0,
+                    "type": "end"
+                }
+            ]
+        },
+        {
+            "VoxelId": 97,
+            "ClassName": "C_VoxelShMonsterSpawner",
+            "Value": 1,
+            "Send": false,
+            "Receive": true,
+            "MaxSend": 0,
+            "MaxReceive": 5,
+            "Info": [
+                {
+                    "offset": 152,
+                    "size": 4,
+                    "flag": 9,
+                    "type": "i32"
+                },
+                {
+                    "offset": 156,
+                    "size": 120,
+                    "flag": 9,
+                    "type": "blob"
+                },
+                {
+                    "offset": 0,
+                    "size": 0,
+                    "flag": 0,
+                    "type": "end"
+                }
+            ]
+        },
+        {
+            "VoxelId": 98,
+            "ClassName": "C_VoxelShMonsterSpawner",
+            "Value": 1,
+            "Send": false,
+            "Receive": true,
+            "MaxSend": 0,
+            "MaxReceive": 5,
+            "Info": [
+                {
+                    "offset": 152,
+                    "size": 4,
+                    "flag": 9,
+                    "type": "i32"
+                },
+                {
+                    "offset": 156,
+                    "size": 120,
+                    "flag": 9,
+                    "type": "blob"
+                },
+                {
+                    "offset": 0,
+                    "size": 0,
+                    "flag": 0,
+                    "type": "end"
+                }
+            ]
+        },
+        {
+            "VoxelId": 99,
+            "ClassName": "C_VoxelDateSignal",
+            "Value": 0,
+            "Send": true,
+            "Receive": false,
+            "MaxSend": 5,
+            "MaxReceive": 0,
+            "Info": [
+                {
+                    "offset": 152,
+                    "size": 4,
+                    "flag": 9,
+                    "type": "i32"
+                },
+                {
+                    "offset": 156,
+                    "size": 1,
+                    "flag": 9,
+                    "type": "u8"
+                },
+                {
+                    "offset": 157,
+                    "size": 1,
+                    "flag": 9,
+                    "type": "u8"
+                },
+                {
+                    "offset": 0,
+                    "size": 0,
+                    "flag": 0,
+                    "type": "end"
+                }
+            ]
+        },
+        {
+            "VoxelId": 100,
+            "ClassName": "C_VoxelC4Barricade",
+            "Value": 0,
+            "Send": false,
+            "Receive": false,
+            "MaxSend": 0,
+            "MaxReceive": 0,
+            "Info": [
+                {
+                    "offset": 152,
+                    "size": 1,
+                    "flag": 2,
+                    "type": "u8"
+                },
+                {
+                    "offset": 0,
+                    "size": 0,
+                    "flag": 0,
+                    "type": "end"
+                }
+            ]
+        },
+        {
+            "VoxelId": 101,
+            "ClassName": "C_VoxelScenarioTXMissionSpot",
+            "Value": 1,
+            "Send": true,
+            "Receive": false,
+            "MaxSend": 5,
+            "MaxReceive": 0,
+            "Info": [
+                {
+                    "offset": 152,
+                    "size": 2,
+                    "flag": 9,
+                    "type": "u16"
+                },
+                {
+                    "offset": 154,
+                    "size": 120,
+                    "flag": 9,
+                    "type": "blob"
+                },
+                {
+                    "offset": 0,
+                    "size": 0,
+                    "flag": 0,
+                    "type": "end"
+                }
+            ]
+        },
+        {
+            "VoxelId": 102,
+            "ClassName": "C_VoxelScenarioTXShop",
+            "Value": 1,
+            "Send": false,
+            "Receive": false,
+            "MaxSend": 0,
+            "MaxReceive": 0,
+            "Info": [
+                {
+                    "offset": 0,
+                    "size": 0,
+                    "flag": 0,
+                    "type": "end"
+                }
+            ]
+        },
+        {
+            "VoxelId": 103,
+            "ClassName": "C_VoxelScenarioTXMiniShop",
+            "Value": 1,
+            "Send": false,
+            "Receive": false,
+            "MaxSend": 0,
+            "MaxReceive": 0,
+            "Info": [
+                {
+                    "offset": 0,
+                    "size": 0,
+                    "flag": 0,
+                    "type": "end"
+                }
+            ]
+        },
+        {
+            "VoxelId": 104,
+            "ClassName": "C_VoxelScenarioTXGacha",
+            "Value": 1,
+            "Send": false,
+            "Receive": false,
+            "MaxSend": 0,
+            "MaxReceive": 0,
+            "Info": [
+                {
+                    "offset": 0,
+                    "size": 0,
+                    "flag": 0,
+                    "type": "end"
+                }
+            ]
+        },
+        {
+            "VoxelId": 105,
+            "ClassName": "C_VoxelScenarioTXSpecialist",
+            "Value": 1,
+            "Send": false,
+            "Receive": false,
+            "MaxSend": 0,
+            "MaxReceive": 0,
+            "Info": [
+                {
+                    "offset": 0,
+                    "size": 0,
+                    "flag": 0,
+                    "type": "end"
+                }
+            ]
+        },
+        {
+            "VoxelId": 106,
+            "ClassName": "C_VoxelCutsceneCamera",
+            "Value": 1,
+            "Send": false,
+            "Receive": true,
+            "MaxSend": 0,
+            "MaxReceive": 1,
+            "Info": [
+                {
+                    "offset": 152,
+                    "size": 4,
+                    "flag": 9,
+                    "type": "i32"
+                },
+                {
+                    "offset": 156,
+                    "size": 4,
+                    "flag": 9,
+                    "type": "i32"
+                },
+                {
+                    "offset": 160,
+                    "size": 4,
+                    "flag": 9,
+                    "type": "i32"
+                },
+                {
+                    "offset": 164,
+                    "size": 6,
+                    "flag": 9,
+                    "type": "blob"
+                },
+                {
+                    "offset": 170,
+                    "size": 6,
+                    "flag": 9,
+                    "type": "blob"
+                },
+                {
+                    "offset": 176,
+                    "size": 6,
+                    "flag": 9,
+                    "type": "blob"
+                },
+                {
+                    "offset": 184,
+                    "size": 4,
+                    "flag": 9,
+                    "type": "i32"
+                },
+                {
+                    "offset": 188,
+                    "size": 3,
+                    "flag": 9,
+                    "type": "blob"
+                },
+                {
+                    "offset": 192,
+                    "size": 4,
+                    "flag": 9,
+                    "type": "i32"
+                },
+                {
+                    "offset": 196,
+                    "size": 3,
+                    "flag": 9,
+                    "type": "blob"
+                },
+                {
+                    "offset": 200,
+                    "size": 4,
+                    "flag": 9,
+                    "type": "i32"
+                },
+                {
+                    "offset": 204,
+                    "size": 4,
+                    "flag": 9,
+                    "type": "i32"
+                },
+                {
+                    "offset": 208,
+                    "size": 4,
+                    "flag": 9,
+                    "type": "i32"
+                },
+                {
+                    "offset": 212,
+                    "size": 1,
+                    "flag": 9,
+                    "type": "u8"
+                },
+                {
+                    "offset": 213,
+                    "size": 1,
+                    "flag": 9,
+                    "type": "u8"
+                },
+                {
+                    "offset": 0,
+                    "size": 0,
+                    "flag": 0,
+                    "type": "end"
+                }
+            ]
+        },
+        {
+            "VoxelId": 107,
+            "ClassName": "C_VoxelZBEKnockbackRateArea",
+            "Value": 0,
+            "Send": false,
+            "Receive": true,
+            "MaxSend": 0,
+            "MaxReceive": 5,
+            "Info": [
+                {
+                    "offset": 152,
+                    "size": 1,
+                    "flag": 1,
+                    "type": "bool"
+                },
+                {
+                    "offset": 156,
+                    "size": 4,
+                    "flag": 9,
+                    "type": "f32"
+                },
+                {
+                    "offset": 0,
+                    "size": 0,
+                    "flag": 0,
+                    "type": "end"
+                }
+            ]
+        },
+        {
+            "VoxelId": 108,
+            "ClassName": "C_VoxelBreakableProp",
+            "Value": 1,
+            "Send": true,
+            "Receive": true,
+            "MaxSend": 5,
+            "MaxReceive": 1,
+            "Info": [
+                {
+                    "offset": 152,
+                    "size": 1,
+                    "flag": 1,
+                    "type": "bool"
+                },
+                {
+                    "offset": 156,
+                    "size": 4,
+                    "flag": 2,
+                    "type": "i32"
+                },
+                {
+                    "offset": 160,
+                    "size": 2,
+                    "flag": 1,
+                    "type": "bool"
+                },
+                {
+                    "offset": 162,
+                    "size": 2,
+                    "flag": 2,
+                    "type": "u16"
+                },
+                {
+                    "offset": 164,
+                    "size": 2,
+                    "flag": 2,
+                    "type": "u16"
+                },
+                {
+                    "offset": 166,
+                    "size": 2,
+                    "flag": 2,
+                    "type": "u16"
+                },
+                {
+                    "offset": 168,
+                    "size": 2,
+                    "flag": 2,
+                    "type": "u16"
+                },
+                {
+                    "offset": 170,
+                    "size": 2,
+                    "flag": 2,
+                    "type": "u16"
+                },
+                {
+                    "offset": 172,
+                    "size": 2,
+                    "flag": 2,
+                    "type": "u16"
+                },
+                {
+                    "offset": 176,
+                    "size": 2,
+                    "flag": 9,
+                    "type": "u16"
+                },
+                {
+                    "offset": 216,
+                    "size": 4,
+                    "flag": 9,
+                    "type": "i32"
+                },
+                {
+                    "offset": 220,
+                    "size": 4,
+                    "flag": 2,
+                    "type": "i32"
+                },
+                {
+                    "offset": 224,
+                    "size": 3,
+                    "flag": 9,
+                    "type": "blob"
+                },
+                {
+                    "offset": 227,
+                    "size": 1,
+                    "flag": 9,
+                    "type": "u8"
+                },
+                {
+                    "offset": 0,
+                    "size": 0,
+                    "flag": 0,
+                    "type": "end"
+                }
+            ]
+        },
+        {
+            "VoxelId": 109,
+            "ClassName": "C_VoxelCustomNormalBlock",
+            "Value": 1,
+            "Send": false,
+            "Receive": true,
+            "MaxSend": 0,
+            "MaxReceive": 1,
+            "Info": [
+                {
+                    "offset": 152,
+                    "size": 2,
+                    "flag": 13,
+                    "type": "u16"
+                },
+                {
+                    "offset": 154,
+                    "size": 1,
+                    "flag": 13,
+                    "type": "u8"
+                },
+                {
+                    "offset": 155,
+                    "size": 1,
+                    "flag": 1,
+                    "type": "bool"
+                },
+                {
+                    "offset": 156,
+                    "size": 1,
+                    "flag": 13,
+                    "type": "u8"
+                },
+                {
+                    "offset": 0,
+                    "size": 0,
+                    "flag": 0,
+                    "type": "end"
+                }
+            ]
+        },
+        {
+            "VoxelId": 110,
+            "ClassName": "C_VoxelAutoQuest",
+            "Value": 0,
+            "Send": true,
+            "Receive": true,
+            "MaxSend": 1,
+            "MaxReceive": 5,
+            "Info": [
+                {
+                    "offset": 152,
+                    "size": 1,
+                    "flag": 2,
+                    "type": "u8"
+                },
+                {
+                    "offset": 154,
+                    "size": 42,
+                    "flag": 9,
+                    "type": "struct_textbars"
+                },
+                {
+                    "offset": 196,
+                    "size": 202,
+                    "flag": 9,
+                    "type": "struct_textbars"
+                },
+                {
+                    "offset": 398,
+                    "size": 1,
+                    "flag": 9,
+                    "type": "u8"
+                },
+                {
+                    "offset": 400,
+                    "size": 6,
+                    "flag": 9,
+                    "type": "blob"
+                },
+                {
+                    "offset": 406,
+                    "size": 6,
+                    "flag": 9,
+                    "type": "blob"
+                },
+                {
+                    "offset": 412,
+                    "size": 1,
+                    "flag": 9,
+                    "type": "u8"
+                },
+                {
+                    "offset": 413,
+                    "size": 1,
+                    "flag": 9,
+                    "type": "u8"
+                },
+                {
+                    "offset": 154,
+                    "size": 42,
+                    "flag": 16,
+                    "type": "wstr"
+                },
+                {
+                    "offset": 196,
+                    "size": 202,
+                    "flag": 16,
+                    "type": "wstr"
+                },
+                {
+                    "offset": 0,
+                    "size": 0,
+                    "flag": 0,
+                    "type": "end"
+                }
+            ]
+        },
+        {
+            "VoxelId": 111,
+            "ClassName": "C_VoxelCountBreakable",
+            "Value": 1,
+            "Send": false,
+            "Receive": true,
+            "MaxSend": 0,
+            "MaxReceive": 1,
+            "Info": [
+                {
+                    "offset": 152,
+                    "size": 1,
+                    "flag": 9,
+                    "type": "u8"
+                },
+                {
+                    "offset": 153,
+                    "size": 1,
+                    "flag": 9,
+                    "type": "u8"
+                },
+                {
+                    "offset": 154,
+                    "size": 1,
+                    "flag": 9,
+                    "type": "u8"
+                },
+                {
+                    "offset": 155,
+                    "size": 1,
+                    "flag": 9,
+                    "type": "u8"
+                },
+                {
+                    "offset": 156,
+                    "size": 1,
+                    "flag": 1,
+                    "type": "bool"
+                },
+                {
+                    "offset": 157,
+                    "size": 1,
+                    "flag": 2,
+                    "type": "u8"
+                },
+                {
+                    "offset": 0,
+                    "size": 0,
+                    "flag": 0,
+                    "type": "end"
+                }
+            ]
+        },
+        {
+            "VoxelId": 112,
+            "ClassName": "C_VoxelPlayerCountArea",
+            "Value": 1,
+            "Send": true,
+            "Receive": false,
+            "MaxSend": 5,
+            "MaxReceive": 0,
+            "Info": [
+                {
+                    "offset": 152,
+                    "size": 64,
+                    "flag": 9,
+                    "type": "struct_textbars"
+                },
+                {
+                    "offset": 216,
+                    "size": 1,
+                    "flag": 1,
+                    "type": "bool"
+                },
+                {
+                    "offset": 217,
+                    "size": 1,
+                    "flag": 9,
+                    "type": "u8"
+                },
+                {
+                    "offset": 218,
+                    "size": 1,
+                    "flag": 2,
+                    "type": "u8"
+                },
+                {
+                    "offset": 216,
+                    "size": 1,
+                    "flag": 1,
+                    "type": "bool"
+                },
+                {
+                    "offset": 219,
+                    "size": 1,
+                    "flag": 9,
+                    "type": "u8"
+                },
+                {
+                    "offset": 152,
+                    "size": 64,
+                    "flag": 16,
+                    "type": "wstr"
+                },
+                {
+                    "offset": 0,
+                    "size": 0,
+                    "flag": 0,
+                    "type": "end"
+                }
+            ]
+        },
+        {
+            "VoxelId": 113,
+            "ClassName": "C_VoxelScoreCount",
+            "Value": 1,
+            "Send": true,
+            "Receive": true,
+            "MaxSend": 1,
+            "MaxReceive": 1,
+            "Info": [
+                {
+                    "offset": 152,
+                    "size": 1,
+                    "flag": 1,
+                    "type": "bool"
+                },
+                {
+                    "offset": 154,
+                    "size": 2,
+                    "flag": 2,
+                    "type": "u16"
+                },
+                {
+                    "offset": 156,
+                    "size": 2,
+                    "flag": 9,
+                    "type": "u16"
+                },
+                {
+                    "offset": 158,
+                    "size": 1,
+                    "flag": 9,
+                    "type": "u8"
+                },
+                {
+                    "offset": 0,
+                    "size": 0,
+                    "flag": 0,
+                    "type": "end"
+                }
+            ]
+        },
+        {
+            "VoxelId": 114,
+            "ClassName": "C_VoxelKeyPattern",
+            "Value": 0,
+            "Send": true,
+            "Receive": true,
+            "MaxSend": 1,
+            "MaxReceive": 1,
+            "Info": [
+                {
+                    "offset": 152,
+                    "size": 1,
+                    "flag": 1,
+                    "type": "bool"
+                },
+                {
+                    "offset": 153,
+                    "size": 1,
+                    "flag": 9,
+                    "type": "u8"
+                },
+                {
+                    "offset": 154,
+                    "size": 1,
+                    "flag": 9,
+                    "type": "u8"
+                },
+                {
+                    "offset": 156,
+                    "size": 2,
+                    "flag": 9,
+                    "type": "u16"
+                },
+                {
+                    "offset": 0,
+                    "size": 0,
+                    "flag": 0,
+                    "type": "end"
+                }
+            ]
+        },
+        {
+            "VoxelId": 115,
+            "ClassName": "C_VoxelCardMatch",
+            "Value": 0,
+            "Send": false,
+            "Receive": false,
+            "MaxSend": 0,
+            "MaxReceive": 0,
+            "Info": [
+                {
+                    "offset": 152,
+                    "size": 4,
+                    "flag": 9,
+                    "type": "i32"
+                },
+                {
+                    "offset": 156,
+                    "size": 1,
+                    "flag": 9,
+                    "type": "u8"
+                },
+                {
+                    "offset": 0,
+                    "size": 0,
+                    "flag": 0,
+                    "type": "end"
+                }
+            ]
+        },
+        {
+            "VoxelId": 116,
+            "ClassName": "C_VoxelZombieFind",
+            "Value": 0,
+            "Send": false,
+            "Receive": false,
+            "MaxSend": 0,
+            "MaxReceive": 0,
+            "Info": [
+                {
+                    "offset": 152,
+                    "size": 4,
+                    "flag": 9,
+                    "type": "i32"
+                },
+                {
+                    "offset": 156,
+                    "size": 1,
+                    "flag": 9,
+                    "type": "u8"
+                },
+                {
+                    "offset": 0,
+                    "size": 0,
+                    "flag": 0,
+                    "type": "end"
+                }
+            ]
+        },
+        {
+            "VoxelId": 117,
+            "ClassName": "C_VoxelLapTime",
+            "Value": 1,
+            "Send": false,
+            "Receive": true,
+            "MaxSend": 0,
+            "MaxReceive": 1,
+            "Info": [
+                {
+                    "offset": 152,
+                    "size": 1,
+                    "flag": 9,
+                    "type": "u8"
+                },
+                {
+                    "offset": 154,
+                    "size": 2,
+                    "flag": 9,
+                    "type": "u16"
+                },
+                {
+                    "offset": 156,
+                    "size": 1,
+                    "flag": 9,
+                    "type": "u8"
+                },
+                {
+                    "offset": 0,
+                    "size": 0,
+                    "flag": 0,
+                    "type": "end"
+                }
+            ]
+        },
+        {
+            "VoxelId": 118,
+            "ClassName": "C_VoxelTriggerArea",
+            "Value": 1,
+            "Send": true,
+            "Receive": false,
+            "MaxSend": 5,
+            "MaxReceive": 0,
+            "Info": [
+                {
+                    "offset": 152,
+                    "size": 1,
+                    "flag": 1,
+                    "type": "bool"
+                },
+                {
+                    "offset": 0,
+                    "size": 0,
+                    "flag": 0,
+                    "type": "end"
+                }
+            ]
+        },
+        {
+            "VoxelId": 119,
+            "ClassName": "C_VoxelRepeatableObjectArea",
+            "Value": 1,
+            "Send": true,
+            "Receive": false,
+            "MaxSend": 5,
+            "MaxReceive": 0,
+            "Info": [
+                {
+                    "offset": 152,
+                    "size": 1,
+                    "flag": 2,
+                    "type": "u8"
+                },
+                {
+                    "offset": 0,
+                    "size": 0,
+                    "flag": 0,
+                    "type": "end"
+                }
+            ]
+        },
+        {
+            "VoxelId": 120,
+            "ClassName": "C_VoxelPassBomb",
+            "Value": 0,
+            "Send": true,
+            "Receive": true,
+            "MaxSend": 5,
+            "MaxReceive": 1,
+            "Info": [
+                {
+                    "offset": 152,
+                    "size": 1,
+                    "flag": 2,
+                    "type": "u8"
+                },
+                {
+                    "offset": 153,
+                    "size": 1,
+                    "flag": 9,
+                    "type": "u8"
+                },
+                {
+                    "offset": 154,
+                    "size": 2,
+                    "flag": 9,
+                    "type": "u16"
+                },
+                {
+                    "offset": 156,
+                    "size": 2,
+                    "flag": 9,
+                    "type": "u16"
+                },
+                {
+                    "offset": 158,
+                    "size": 1,
+                    "flag": 9,
+                    "type": "u8"
+                },
+                {
+                    "offset": 159,
+                    "size": 1,
+                    "flag": 9,
+                    "type": "u8"
+                },
+                {
+                    "offset": 160,
+                    "size": 4,
+                    "flag": 1,
+                    "type": "bool"
+                },
+                {
+                    "offset": 0,
+                    "size": 0,
+                    "flag": 0,
+                    "type": "end"
+                }
+            ]
+        },
+        {
+            "VoxelId": 121,
+            "ClassName": "C_VoxelTrainingDummy",
+            "Value": 0,
+            "Send": true,
+            "Receive": true,
+            "MaxSend": 5,
+            "MaxReceive": 1,
+            "Info": [
+                {
+                    "offset": 152,
+                    "size": 1,
+                    "flag": 1,
+                    "type": "bool"
+                },
+                {
+                    "offset": 153,
+                    "size": 1,
+                    "flag": 9,
+                    "type": "u8"
+                },
+                {
+                    "offset": 156,
+                    "size": 4,
+                    "flag": 9,
+                    "type": "i32"
+                },
+                {
+                    "offset": 160,
+                    "size": 2,
+                    "flag": 9,
+                    "type": "u16"
+                },
+                {
+                    "offset": 0,
+                    "size": 0,
+                    "flag": 0,
+                    "type": "end"
+                }
+            ]
+        },
+        {
+            "VoxelId": 122,
+            "ClassName": "C_VoxelLootBlock",
+            "Value": 0,
+            "Send": true,
+            "Receive": true,
+            "MaxSend": 5,
+            "MaxReceive": 1,
+            "Info": [
+                {
+                    "offset": 152,
+                    "size": 4,
+                    "flag": 9,
+                    "type": "i32"
+                },
+                {
+                    "offset": 156,
+                    "size": 4,
+                    "flag": 9,
+                    "type": "i32"
+                },
+                {
+                    "offset": 160,
+                    "size": 1,
+                    "flag": 1,
+                    "type": "bool"
+                },
+                {
+                    "offset": 162,
+                    "size": 2,
+                    "flag": 9,
+                    "type": "u16"
+                },
+                {
+                    "offset": 164,
+                    "size": 1,
+                    "flag": 2,
+                    "type": "u8"
+                },
+                {
+                    "offset": 0,
+                    "size": 0,
+                    "flag": 0,
+                    "type": "end"
+                }
+            ]
+        },
+        {
+            "VoxelId": 123,
+            "ClassName": "C_VoxelMagicMirror",
+            "Value": 0,
+            "Send": false,
+            "Receive": true,
+            "MaxSend": 0,
+            "MaxReceive": 5,
+            "Info": [
+                {
+                    "offset": 152,
+                    "size": 1,
+                    "flag": 1,
+                    "type": "bool"
+                },
+                {
+                    "offset": 0,
+                    "size": 0,
+                    "flag": 0,
+                    "type": "end"
+                }
+            ]
+        }
+    ]
+}
