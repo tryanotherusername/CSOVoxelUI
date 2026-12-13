@@ -45,17 +45,17 @@
     <ClCompile>
       <WarningLevel>Level3</WarningLevel>
       <SDLCheck>true</SDLCheck>
-      <PreprocessorDefinitions>_DEBUG;_WINDOWS;_7ZIP_ST;Z7_ST;NOMINMAX;WIN32_LEAN_AND_MEAN;_CRT_SECURE_NO_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <PreprocessorDefinitions>_DEBUG;_WINDOWS;_7ZIP_ST;Z7_ST;NOMINMAX;WIN32_LEAN_AND_MEAN;_CRT_SECURE_NO_WARNINGS;_CRT_NONSTDC_NO_DEPRECATE;Z_PREFIX;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <LanguageStandard>stdcpp17</LanguageStandard>
       <LanguageStandard_C>stdc17</LanguageStandard_C>
-      <AdditionalIncludeDirectories>src;third_party\imgui;third_party\imgui\backends;third_party\lzma;third_party\rle;third_party\lzss;third_party\jsoncons;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>src;third_party\imgui;third_party\imgui\backends;third_party\lzma;third_party\rle;third_party\lzss;third_party\jsoncons;third_party\csoarchive\include;third_party\csoarchive\src;third_party\csoarchive\externals\bzip2;third_party\csoarchive\externals\zlib;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <MultiProcessorCompilation>true</MultiProcessorCompilation>
     </ClCompile>
     <Link>
       <SubSystem>Windows</SubSystem>
       <GenerateDebugInformation>true</GenerateDebugInformation>
-      <AdditionalDependencies>d3d11.lib;dxgi.lib;d3dcompiler.lib;comdlg32.lib;shell32.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalDependencies>d3d11.lib;dxgi.lib;d3dcompiler.lib;comdlg32.lib;shell32.lib;ole32.lib;%(AdditionalDependencies)</AdditionalDependencies>
     </Link>
     <PostBuildEvent>
       <Command>xcopy /E /I /Y "$(ProjectDir)resource" "$(OutDir)resource"</Command>
@@ -67,17 +67,17 @@
       <FunctionLevelLinking>true</FunctionLevelLinking>
       <IntrinsicFunctions>true</IntrinsicFunctions>
       <SDLCheck>true</SDLCheck>
-      <PreprocessorDefinitions>NDEBUG;_WINDOWS;_7ZIP_ST;Z7_ST;NOMINMAX;WIN32_LEAN_AND_MEAN;_CRT_SECURE_NO_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <PreprocessorDefinitions>NDEBUG;_WINDOWS;_7ZIP_ST;Z7_ST;NOMINMAX;WIN32_LEAN_AND_MEAN;_CRT_SECURE_NO_WARNINGS;_CRT_NONSTDC_NO_DEPRECATE;Z_PREFIX;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <LanguageStandard>stdcpp17</LanguageStandard>
       <LanguageStandard_C>stdc17</LanguageStandard_C>
-      <AdditionalIncludeDirectories>src;third_party\imgui;third_party\imgui\backends;third_party\lzma;third_party\rle;third_party\lzss;third_party\jsoncons;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>src;third_party\imgui;third_party\imgui\backends;third_party\lzma;third_party\rle;third_party\lzss;third_party\jsoncons;third_party\csoarchive\include;third_party\csoarchive\src;third_party\csoarchive\externals\bzip2;third_party\csoarchive\externals\zlib;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <MultiProcessorCompilation>true</MultiProcessorCompilation>
     </ClCompile>
     <Link>
       <SubSystem>Windows</SubSystem>
       <GenerateDebugInformation>true</GenerateDebugInformation>
-      <AdditionalDependencies>d3d11.lib;dxgi.lib;d3dcompiler.lib;comdlg32.lib;shell32.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalDependencies>d3d11.lib;dxgi.lib;d3dcompiler.lib;comdlg32.lib;shell32.lib;ole32.lib;%(AdditionalDependencies)</AdditionalDependencies>
     </Link>
     <PostBuildEvent>
       <Command>xcopy /E /I /Y "$(ProjectDir)resource" "$(OutDir)resource"</Command>
@@ -103,6 +103,8 @@
     <ClCompile Include="src\ui\ScriptPanel.cpp" />
     <ClCompile Include="src\ui\ChunkPanel.cpp" />
     <ClCompile Include="src\ui\RawSectionsPanel.cpp" />
+    <ClCompile Include="src\render\VulkanLoader.cpp" />
+    <ClCompile Include="src\render\VulkanNavigatorWindow.cpp" />
     <ClCompile Include="third_party\imgui\imgui.cpp" />
     <ClCompile Include="third_party\imgui\imgui_draw.cpp" />
     <ClCompile Include="third_party\imgui\imgui_tables.cpp" />
@@ -116,6 +118,24 @@
     <ClCompile Include="third_party\lzma\LzmaEnc.c" />
     <ClCompile Include="third_party\rle\rle.cpp" />
     <ClCompile Include="third_party\lzss\lzss.cpp" />
+    <ClCompile Include="third_party\csoarchive\src\binary_file.cpp" />
+    <ClCompile Include="third_party\csoarchive\src\game_archives.cpp" />
+    <ClCompile Include="third_party\csoarchive\src\nar.cpp" />
+    <ClCompile Include="third_party\csoarchive\src\pak.cpp" />
+    <ClCompile Include="third_party\csoarchive\src\snow2.cpp" />
+    <ClCompile Include="third_party\csoarchive\externals\bzip2\blocksort.c" />
+    <ClCompile Include="third_party\csoarchive\externals\bzip2\bzlib.c" />
+    <ClCompile Include="third_party\csoarchive\externals\bzip2\compress.c" />
+    <ClCompile Include="third_party\csoarchive\externals\bzip2\crctable.c" />
+    <ClCompile Include="third_party\csoarchive\externals\bzip2\decompress.c" />
+    <ClCompile Include="third_party\csoarchive\externals\bzip2\huffman.c" />
+    <ClCompile Include="third_party\csoarchive\externals\bzip2\randtable.c" />
+    <ClCompile Include="third_party\csoarchive\externals\zlib\adler32.c" />
+    <ClCompile Include="third_party\csoarchive\externals\zlib\crc32.c" />
+    <ClCompile Include="third_party\csoarchive\externals\zlib\inffast.c" />
+    <ClCompile Include="third_party\csoarchive\externals\zlib\inflate.c" />
+    <ClCompile Include="third_party\csoarchive\externals\zlib\inftrees.c" />
+    <ClCompile Include="third_party\csoarchive\externals\zlib\zutil.c" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="src\core\Types.h" />
@@ -131,6 +151,13 @@
     <ClInclude Include="src\core\VoxelWorld.h" />
     <ClInclude Include="src\ui\App.h" />
     <ClInclude Include="src\ui\FileDialog.h" />
+    <ClInclude Include="src\render\VulkanLoader.h" />
+    <ClInclude Include="src\render\TgaLoader.h" />
+    <ClInclude Include="src\render\GoldSrcMdlLoader.h" />
+    <ClInclude Include="src\render\VoxelAssetRegistry.h" />
+    <ClInclude Include="src\render\VulkanChunkMesher.h" />
+    <ClInclude Include="src\render\ShaderSpirv.h" />
+    <ClInclude Include="src\render\VulkanNavigatorWindow.h" />
     <ClInclude Include="third_party\lzma\7zTypes.h" />
     <ClInclude Include="third_party\lzma\Compiler.h" />
     <ClInclude Include="third_party\lzma\Precomp.h" />

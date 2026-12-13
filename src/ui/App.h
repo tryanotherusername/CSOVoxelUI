@@ -1,6 +1,7 @@
 #pragma once
 
 #include "core/VoxelWorld.h"
+#include "render/VulkanNavigatorWindow.h"
 #ifndef WIN32_LEAN_AND_MEAN
 #define WIN32_LEAN_AND_MEAN
 #endif
@@ -56,4 +57,7 @@ struct AppState
 	void RenderScriptPanel();
 	void RenderChunkPanel();
 	void RenderRawSectionsPanel();
+
+	VulkanNavigatorWindow navigator;
+	std::wstring assetDirPath;
 };

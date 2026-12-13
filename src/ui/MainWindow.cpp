@@ -79,6 +79,38 @@ void AppState::RenderMainWindow(bool& outShouldExit)
 				}
 				ImGui::EndMenu();
 			}
+			if (ImGui::BeginMenu("3D Navigator"))
+			{
+				if (ImGui::MenuItem("Open 3D World Navigator (Vulkan)"))
+				{
+					if (!world.m_bLoaded)
+					{
+						statusText = "Please load a .vxl or .dec_data map file first.";
+					}
+					else if (!navigator.Open(&world, assetDirPath))
+					{
+						statusText = "Failed to open Vulkan navigator: " + navigator.GetLastError();
+					}
+				}
+				if (ImGui::MenuItem("Set CSO Folder..."))
+				{
+					std::wstring folder;
+					if (FileDialog::PickFolder(hwnd, folder))
+					{
+						assetDirPath = folder;
+						navigator.UpdateAssetPaths(assetDirPath);
+						if (navigator.IsOpen())
+							navigator.RequestRebuildMesh();
+						statusText = "CSO folder set to: " + WideToUtf8(assetDirPath);
+					}
+				}
+				ImGui::Separator();
+				if (ImGui::MenuItem("Rebuild 3D Mesh", nullptr, false, navigator.IsOpen()))
+				{
+					navigator.RequestRebuildMesh();
+				}
+				ImGui::EndMenu();
+			}
 			ImGui::EndMenuBar();
 		}
 

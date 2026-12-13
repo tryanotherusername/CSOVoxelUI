@@ -11,4 +11,5 @@ namespace FileDialog
 	bool OpenVoxelFile(HWND owner, std::wstring& outPath);
 	bool SaveVoxelFile(HWND owner, std::wstring& outPath, bool asVxl);
 	bool SaveJsonExportBase(HWND owner, std::wstring& outBasePathNoExt);
+	bool PickFolder(HWND owner, std::wstring& outFolder);
 }

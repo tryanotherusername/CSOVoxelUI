@@ -1,0 +1,55 @@
+#version 460
+layout(local_size_x = 64) in;
+
+struct ChunkGPUData {
+    vec4 aabbMin; // w = uintBitsToFloat(firstVertex)
+    vec4 aabbMax; // w = uintBitsToFloat(vertexCount)
+};
+
+struct DrawCommand {
+    uint vertexCount;
+    uint instanceCount;
+    uint firstVertex;
+    uint firstInstance;
+};
+
+layout(std430, set = 0, binding = 0) readonly buffer ChunkBuffer {
+    ChunkGPUData chunks[];
+};
+
+layout(std430, set = 0, binding = 1) writeonly buffer IndirectBuffer {
+    DrawCommand commands[];
+};
+
+layout(push_constant) uniform PushConstants {
+    vec4 frustumPlanes[6];
+    uint totalChunks;
+} pc;
+
+bool isBoxInFrustum(vec3 bmin, vec3 bmax) {
+    for (int i = 0; i < 6; i++) {
+        vec4 p = pc.frustumPlanes[i];
+        vec3 positive = vec3(
+            p.x > 0.0 ? bmax.x : bmin.x,
+            p.y > 0.0 ? bmax.y : bmin.y,
+            p.z > 0.0 ? bmax.z : bmin.z
+        );
+        if (dot(p.xyz, positive) + p.w < 0.0) return false;
+    }
+    return true;
+}
+
+void main() {
+    uint idx = gl_GlobalInvocationID.x;
+    if (idx >= pc.totalChunks) return;
+
+    ChunkGPUData chunk = chunks[idx];
+    uint vCount = floatBitsToUint(chunk.aabbMax.w);
+    uint fVert  = floatBitsToUint(chunk.aabbMin.w);
+    bool visible = (vCount > 0u) && isBoxInFrustum(chunk.aabbMin.xyz, chunk.aabbMax.xyz);
+
+    commands[idx].vertexCount   = visible ? vCount : 0u;
+    commands[idx].instanceCount = 1u;
+    commands[idx].firstVertex   = fVert;
+    commands[idx].firstInstance = idx;
+}

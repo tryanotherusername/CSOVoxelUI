@@ -1,5 +1,6 @@
 #include "FileDialog.h"
 #include <commdlg.h>
+#include <shobjidl.h>
 
 namespace FileDialog
 {
@@ -73,5 +74,42 @@ namespace FileDialog
 			return true;
 		}
 		return false;
+	}
+
+	bool PickFolder(HWND owner, std::wstring& outFolder)
+	{
+		HRESULT hr = CoInitializeEx(nullptr, COINIT_APARTMENTTHREADED | COINIT_DISABLE_OLE1DDE);
+		bool needUninit = SUCCEEDED(hr);
+		bool ok = false;
+
+		IFileOpenDialog* pfd = nullptr;
+		if (SUCCEEDED(CoCreateInstance(CLSID_FileOpenDialog, nullptr, CLSCTX_INPROC_SERVER, IID_PPV_ARGS(&pfd))))
+		{
+			DWORD opts = 0;
+			if (SUCCEEDED(pfd->GetOptions(&opts)))
+			{
+				pfd->SetOptions(opts | FOS_PICKFOLDERS | FOS_FORCEFILESYSTEM);
+			}
+			pfd->SetTitle(L"Select CSO Install or Asset Folder");
+			if (SUCCEEDED(pfd->Show(owner)))
+			{
+				IShellItem* psi = nullptr;
+				if (SUCCEEDED(pfd->GetResult(&psi)))
+				{
+					PWSTR path = nullptr;
+					if (SUCCEEDED(psi->GetDisplayName(SIGDN_FILESYSPATH, &path)) && path)
+					{
+						outFolder = path;
+						CoTaskMemFree(path);
+						ok = true;
+					}
+					psi->Release();
+				}
+			}
+			pfd->Release();
+		}
+
+		if (needUninit) CoUninitialize();
+		return ok;
 	}
 }

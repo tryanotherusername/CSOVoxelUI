@@ -26,6 +26,7 @@ bool AppState::InitResources(std::string& outError)
 		return false;
 	}
 	resourcesLoaded = true;
+	assetDirPath = resDir.wstring();
 	return true;
 }
 
@@ -50,6 +51,10 @@ bool AppState::OpenFile(const std::wstring& path)
 		" | Game Scripts: " + std::to_string(world.m_ScriptData.gameScripts.size()) +
 		" | UI Scripts: " + std::to_string(world.m_ScriptData.uiScripts.size());
 	UpdateWindowTitle();
+	if (navigator.IsOpen())
+	{
+		navigator.RequestRebuildMesh();
+	}
 	return true;
 }
 
@@ -66,11 +71,16 @@ bool AppState::SaveCurrentFile(bool asVxl, const std::wstring& path)
 	isDirty = false;
 	statusText = "Saved " + WideToUtf8(path) + (asVxl ? " (.vxl)" : " (.dec_data)");
 	UpdateWindowTitle();
+	if (navigator.IsOpen())
+	{
+		navigator.RequestRebuildMesh();
+	}
 	return true;
 }
 
 void AppState::CloseWorld()
 {
+	navigator.Close();
 	world.Reset();
 	currentFilePath.clear();
 	isDirty = false;
