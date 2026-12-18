@@ -128,6 +128,7 @@ bool AppState::OpenFile(const std::wstring& path)
 		navigator.SetFpsLimit(fpsLimit);
 		navigator.SetFov(fovDeg);
 		navigator.SetFullbright(fullbright);
+		navigator.SetEntityFieldTypeOverrides(&entityFieldTypeOverrides);
 		navigator.Open(&world, assetDirPath);
 	}
 	return true;

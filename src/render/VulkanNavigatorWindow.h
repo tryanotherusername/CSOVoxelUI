@@ -50,6 +50,7 @@ public:
         }
     }
     bool GetFullbright() const { return m_fullbright; }
+    void SetEntityFieldTypeOverrides(std::unordered_map<uint64_t, int>* overrides) { m_entityFieldTypeOverrides = overrides; }
     bool ConsumeWorldDirty() {
         bool d = m_worldDirty;
         m_worldDirty = false;
@@ -86,6 +87,7 @@ private:
         bool active = false;
         bool isMultiBlock = false;
         bool isRotate = false;
+        bool isSetRot = false;
         bool clockwise = true;
         bool inPlace = true;
         vxl3_t target{ 0, 0, 0 };
@@ -142,6 +144,7 @@ private:
     void HandleEditEyedropper();
     void HandleEditActivate();
     void RotateBlockAt(const vxl3_t& hit, bool clockwise, bool wholeMultiBlock, bool bypassConflict = false, bool inPlace = true);
+    void SetBlockRotationAt(const vxl3_t& coords, uint16_t newRot, bool wholeMultiBlock, bool bypassConflict = false);
     void ExecutePlaceBlock(const vxl3_t& target, uint16_t propId, uint16_t rot, bool multiBlock);
     int CountPlacementConflicts(const vxl3_t& target, uint16_t propId, uint16_t rot, bool multiBlock) const;
     void PushUndoEntry(NavUndoEntry&& entry);
@@ -241,6 +244,8 @@ private:
     std::vector<NavUndoEntry> m_undoStack;
     std::vector<NavUndoEntry> m_redoStack;
     uint32_t m_iconUploadsThisFrame = 0;
+    std::unordered_map<uint64_t, int>* m_entityFieldTypeOverrides = nullptr;
+    std::unordered_map<uint64_t, int> m_localEntityFieldTypeOverrides;
 
     // Vulkan core objects
     VkInstance m_instance = VK_NULL_HANDLE;

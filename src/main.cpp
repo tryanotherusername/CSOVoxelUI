@@ -362,26 +362,46 @@ int WINAPI wWinMain(HINSTANCE hInstance, HINSTANCE, LPWSTR, int)
 	io.ConfigFlags |= ImGuiConfigFlags_NavEnableKeyboard;
 	ImGui::StyleColorsDark();
 
-	// Load CJK-capable Windows font for Korean/Chinese monster names
+	// Load CJK-capable Windows font for Chinese/Japanese/Korean/Latin text
 	const char* fontCandidates[] = {
-		"C:\\Windows\\Fonts\\malgun.ttf",
+		"C:\\Windows\\Fonts\\msjh.ttc",
 		"C:\\Windows\\Fonts\\msyh.ttc",
+		"C:\\Windows\\Fonts\\malgun.ttf",
 		"C:\\Windows\\Fonts\\segoeui.ttf"
 	};
-	bool fontLoaded = false;
+	const char* loadedPrimaryFont = nullptr;
 	for (const char* f : fontCandidates)
 	{
 		if (std::filesystem::exists(f))
 		{
 			ImFontConfig cfg;
-			cfg.OversampleH = 2;
-			io.Fonts->AddFontFromFileTTF(f, 17.0f, &cfg, io.Fonts->GetGlyphRangesKorean());
-			fontLoaded = true;
+			cfg.OversampleH = 1;
+			cfg.OversampleV = 1;
+			cfg.PixelSnapH = true;
+			io.Fonts->AddFontFromFileTTF(f, 17.0f, &cfg, io.Fonts->GetGlyphRangesChineseFull());
+			loadedPrimaryFont = f;
 			break;
 		}
 	}
-	if (!fontLoaded)
+	if (!loadedPrimaryFont)
+	{
 		io.Fonts->AddFontDefault();
+	}
+	else if (std::strcmp(loadedPrimaryFont, "C:\\Windows\\Fonts\\malgun.ttf") != 0 &&
+		std::filesystem::exists("C:\\Windows\\Fonts\\malgun.ttf"))
+	{
+		static const ImWchar kKoreanOnlyRanges[] = {
+			0x3131, 0x3163,
+			0xAC00, 0xD7A3,
+			0,
+		};
+		ImFontConfig mergeCfg;
+		mergeCfg.MergeMode = true;
+		mergeCfg.OversampleH = 1;
+		mergeCfg.OversampleV = 1;
+		mergeCfg.PixelSnapH = true;
+		io.Fonts->AddFontFromFileTTF("C:\\Windows\\Fonts\\malgun.ttf", 17.0f, &mergeCfg, kKoreanOnlyRanges);
+	}
 
 	ImGui_ImplWin32_Init(hwnd);
 	ImGui_ImplDX11_Init(g_pd3dDevice, g_pd3dDeviceContext);
@@ -441,6 +461,7 @@ int WINAPI wWinMain(HINSTANCE hInstance, HINSTANCE, LPWSTR, int)
 			app.navigator.SetFpsLimit(app.fpsLimit);
 			app.navigator.SetFov(app.fovDeg);
 			app.navigator.SetFullbright(app.fullbright);
+			app.navigator.SetEntityFieldTypeOverrides(&app.entityFieldTypeOverrides);
 			if (app.world.m_bLoaded && !app.navigator.Open(&app.world, app.assetDirPath))
 				app.statusText = "Failed to open Vulkan navigator: " + app.navigator.GetLastError();
 		}

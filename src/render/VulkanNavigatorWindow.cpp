@@ -1,5 +1,6 @@
 #include "VulkanNavigatorWindow.h"
 #include "ShaderSpirv.h"
+#include "ui/EntityFieldEditor.h"
 #include "imgui.h"
 #include "backends/imgui_impl_win32.h"
 #include "misc/cpp/imgui_stdlib.h"
@@ -153,12 +154,27 @@ std::string ExtractUtf16TextFromEntity(const CVoxelEntity* ent) {
     for (size_t i = 0; i < ent->m_vecExtraReads.size() && i < ser->m_vecPersistExtra.size(); ++i) {
         const auto& info = ser->m_vecPersistExtra[i];
         const auto& buf = ent->m_vecExtraReads[i];
-        if ((info.typeHint == "wstr" || info.typeHint == "struct_textbars") && buf.size() >= 2) {
+        if (HasSubTextBars(ser, info, buf.size())) {
+            std::string joined;
+            for (const auto& sub : ser->m_vecAllExtra) {
+                if (sub.flag == 16 && sub.offset >= info.offset &&
+                    (sub.offset - info.offset) + sub.size <= buf.size()) {
+                    size_t rel = sub.offset - info.offset;
+                    size_t maxWChars = sub.size / sizeof(wchar_t);
+                    std::wstring ws(reinterpret_cast<const wchar_t*>(buf.data() + rel),
+                        wcsnlen(reinterpret_cast<const wchar_t*>(buf.data() + rel), maxWChars));
+                    std::string utf8 = WideToUtf8(ws);
+                    if (!utf8.empty()) {
+                        if (!joined.empty()) joined.push_back('\n');
+                        joined += utf8;
+                    }
+                }
+            }
+            if (!joined.empty()) return joined;
+        } else if ((info.typeHint == "wstr" || info.typeHint == "struct_textbars") && buf.size() >= 2) {
             size_t wcharCount = buf.size() / 2;
-            std::wstring ws(wcharCount, L'\0');
-            std::memcpy(ws.data(), buf.data(), wcharCount * 2);
-            size_t nul = ws.find(L'\0');
-            if (nul != std::wstring::npos) ws.resize(nul);
+            std::wstring ws(reinterpret_cast<const wchar_t*>(buf.data()),
+                wcsnlen(reinterpret_cast<const wchar_t*>(buf.data()), wcharCount));
             if (!ws.empty()) return WideToUtf8(ws);
         }
     }
@@ -1460,21 +1476,39 @@ bool VulkanNavigatorWindow::InitImGui() {
     ImGui::StyleColorsDark();
 
     const char* fontCandidates[] = {
-        "C:\\Windows\\Fonts\\malgun.ttf",
+        "C:\\Windows\\Fonts\\msjh.ttc",
         "C:\\Windows\\Fonts\\msyh.ttc",
+        "C:\\Windows\\Fonts\\malgun.ttf",
         "C:\\Windows\\Fonts\\segoeui.ttf"
     };
-    bool fontLoaded = false;
+    const char* loadedPrimaryFont = nullptr;
     for (const char* f : fontCandidates) {
         if (std::filesystem::exists(f)) {
             ImFontConfig cfg;
-            cfg.OversampleH = 2;
-            io.Fonts->AddFontFromFileTTF(f, 16.0f, &cfg, io.Fonts->GetGlyphRangesKorean());
-            fontLoaded = true;
+            cfg.OversampleH = 1;
+            cfg.OversampleV = 1;
+            cfg.PixelSnapH = true;
+            io.Fonts->AddFontFromFileTTF(f, 16.0f, &cfg, io.Fonts->GetGlyphRangesChineseFull());
+            loadedPrimaryFont = f;
             break;
         }
     }
-    if (!fontLoaded) io.Fonts->AddFontDefault();
+    if (!loadedPrimaryFont) {
+        io.Fonts->AddFontDefault();
+    } else if (std::strcmp(loadedPrimaryFont, "C:\\Windows\\Fonts\\malgun.ttf") != 0 &&
+               std::filesystem::exists("C:\\Windows\\Fonts\\malgun.ttf")) {
+        static const ImWchar kKoreanOnlyRanges[] = {
+            0x3131, 0x3163,
+            0xAC00, 0xD7A3,
+            0,
+        };
+        ImFontConfig mergeCfg;
+        mergeCfg.MergeMode = true;
+        mergeCfg.OversampleH = 1;
+        mergeCfg.OversampleV = 1;
+        mergeCfg.PixelSnapH = true;
+        io.Fonts->AddFontFromFileTTF("C:\\Windows\\Fonts\\malgun.ttf", 16.0f, &mergeCfg, kKoreanOnlyRanges);
+    }
 
     ImGui_ImplWin32_Init(m_hwnd);
     bool ok = UploadUiFontTexture();
@@ -2569,11 +2603,18 @@ void VulkanNavigatorWindow::RenderCatalogWindow() {
 }
 
 void VulkanNavigatorWindow::RenderInspectorWindow() {
-    ImGui::SetNextWindowSize(ImVec2(480, 520), ImGuiCond_FirstUseEver);
+    ImGui::SetNextWindowSize(
+        ImVec2(std::min<float>(680.0f, m_swapchainExtent.width * 0.85f),
+               std::min<float>(780.0f, m_swapchainExtent.height * 0.88f)),
+        ImGuiCond_FirstUseEver);
+    ImGui::SetNextWindowSizeConstraints(
+        ImVec2(480.0f, 400.0f),
+        ImVec2(m_swapchainExtent.width * 0.95f, m_swapchainExtent.height * 0.95f));
     ImGui::SetNextWindowPos(ImVec2(m_swapchainExtent.width * 0.5f, m_swapchainExtent.height * 0.5f),
                             ImGuiCond_Appearing, ImVec2(0.5f, 0.5f));
     bool open = m_showInspectMenu;
     if (ImGui::Begin("Block Data Inspector [X]", &open)) {
+        ImGui::BeginDisabled(m_pendingConflict.active);
         if (!m_world || !m_hasInspectTarget) {
             ImGui::TextDisabled("No block aimed within %.0f blocks.", kMaxInteractRange);
         } else {
@@ -2584,12 +2625,12 @@ void VulkanNavigatorWindow::RenderInspectorWindow() {
             } else {
                 CVoxelProp* prop = CVoxelProp::GetVoxelProp(propId);
                 uint16_t rot = (raw >> 12) & 0x3u;
-                ImGui::Text("Coords: (%d, %d, %d)", m_inspectCoords.x, m_inspectCoords.y, m_inspectCoords.z);
+                ImGui::Text("Coords: (%d, %d, %d)  |  Raw: 0x%04X", m_inspectCoords.x, m_inspectCoords.y, m_inspectCoords.z, raw);
                 ImGui::Text("Prop ID: %u (%s)", propId, prop ? prop->m_strPropJsonId.c_str() : "Unknown");
-                ImGui::Text("Raw Value: 0x%04X", raw);
                 if (prop) {
-                    ImGui::Text("Size: %dx%dx%d | Dummy: %d", prop->m_iWidth, prop->m_iDepth, prop->m_iHeight, prop->m_iIsDummyBlock);
-                    ImGui::Text("Entity Type: %s (%d)", CVoxelProp::GetEntityTypeName(prop->m_iEntityType), static_cast<int>(prop->m_iEntityType));
+                    ImGui::Text("Size: %dx%dx%d | Dummy: %d | Entity: %s (%d)",
+                                prop->m_iWidth, prop->m_iDepth, prop->m_iHeight, prop->m_iIsDummyBlock,
+                                CVoxelProp::GetEntityTypeName(prop->m_iEntityType), static_cast<int>(prop->m_iEntityType));
                 }
 
                 // Editable rotation
@@ -2604,19 +2645,20 @@ void VulkanNavigatorWindow::RenderInspectorWindow() {
                 if (ImGui::Combo("Rotation", &rotIdx, comboLabels, rotCount)) {
                     if (isSlab) {
                         uint16_t newAux = static_cast<uint16_t>(rotIdx & 0x7u);
-                        m_world->SetVoxelBlock(m_inspectCoords, static_cast<uint16_t>((raw & ~0x7000u) | (newAux << 12)));
+                        uint16_t newVal = static_cast<uint16_t>((raw & ~0x7000u) | (newAux << 12));
+                        if (newVal != raw) {
+                            m_world->SetVoxelBlock(m_inspectCoords, newVal);
+                            NavUndoEntry undo;
+                            undo.label = "Set Slab State";
+                            undo.blocks.push_back(VoxelBlockDiff{ m_inspectCoords, raw, newVal });
+                            PushUndoEntry(std::move(undo));
+                            m_worldDirty = true;
+                            m_needMeshRebuild = true;
+                        }
                     } else {
                         uint16_t newRot = static_cast<uint16_t>(rotIdx & 3);
-                        if (prop && prop->m_pBlocks && m_editMode != NavEditMode::PerBlockBuild) {
-                            RemoveMultiBlockAt(m_inspectCoords, prop, rot);
-                            PlaceMultiBlockAt(m_inspectCoords, prop, newRot);
-                            m_world->EnsureEntityAt(m_inspectCoords);
-                        } else {
-                            m_world->SetVoxelBlock(m_inspectCoords, static_cast<uint16_t>((raw & ~0x3000u) | (newRot << 12)));
-                        }
+                        SetBlockRotationAt(m_inspectCoords, newRot, m_editMode != NavEditMode::PerBlockBuild, false);
                     }
-                    m_worldDirty = true;
-                    m_needMeshRebuild = true;
                 }
 
                 CVoxelEntity* ent = m_world->GetEntityAt(m_inspectCoords);
@@ -2627,7 +2669,14 @@ void VulkanNavigatorWindow::RenderInspectorWindow() {
                         ? CVoxelEntity::GetSerialization(static_cast<uint32_t>(ent->m_pProp->m_iEntityType))
                         : nullptr;
 
-                    if (ImGui::TreeNodeEx("Links (Send / Receive)", ImGuiTreeNodeFlags_DefaultOpen)) {
+                    bool hasAnyLink = false;
+                    for (int i = 0; i < 5; ++i) {
+                        if (ent->m_iEncodedCoordsSend[i] != 0 || ent->m_iEncodedCoordsReceive[i] != 0) {
+                            hasAnyLink = true;
+                            break;
+                        }
+                    }
+                    if (ImGui::TreeNodeEx("Links (Send / Receive)", hasAnyLink ? ImGuiTreeNodeFlags_DefaultOpen : 0)) {
                         ImGui::Text("Outgoing (Send):");
                         for (int i = 0; i < 5; ++i) {
                             if (ent->m_iEncodedCoordsSend[i] == 0) continue;
@@ -2653,86 +2702,15 @@ void VulkanNavigatorWindow::RenderInspectorWindow() {
                         ImGui::TreePop();
                     }
 
-                    if (ser && ent->m_bParsedSchema && !ent->m_vecExtraReads.empty()) {
-                        if (ImGui::TreeNodeEx("Entity Fields", ImGuiTreeNodeFlags_DefaultOpen)) {
-                            for (size_t i = 0; i < ent->m_vecExtraReads.size() && i < ser->m_vecPersistExtra.size(); ++i) {
-                                const auto& info = ser->m_vecPersistExtra[i];
-                                auto& buf = ent->m_vecExtraReads[i];
-                                ImGui::PushID(static_cast<int>(i));
-                                ImGui::Text("Field %zu (off=%u, %zuB, %s)", i, info.offset, buf.size(), info.typeHint.c_str());
-                                if (info.typeHint == "bool" && !buf.empty()) {
-                                    bool v = (buf[0] != 0);
-                                    if (ImGui::Checkbox("Value", &v)) {
-                                        buf[0] = v ? 1 : 0;
-                                        m_worldDirty = true;
-                                    }
-                                } else if (info.typeHint == "f32" && buf.size() >= 4) {
-                                    float v = 0.0f;
-                                    std::memcpy(&v, buf.data(), 4);
-                                    ImGui::SetNextItemWidth(160.0f);
-                                    if (ImGui::InputFloat("Value", &v)) {
-                                        std::memcpy(buf.data(), &v, 4);
-                                        m_worldDirty = true;
-                                    }
-                                } else if (info.typeHint == "i32" && buf.size() >= 4) {
-                                    int32_t v = 0;
-                                    std::memcpy(&v, buf.data(), 4);
-                                    ImGui::SetNextItemWidth(160.0f);
-                                    if (ImGui::InputInt("Value", &v)) {
-                                        std::memcpy(buf.data(), &v, 4);
-                                        m_worldDirty = true;
-                                    }
-                                } else if (info.typeHint == "u16" && buf.size() >= 2) {
-                                    uint16_t v = 0;
-                                    std::memcpy(&v, buf.data(), 2);
-                                    int iv = v;
-                                    ImGui::SetNextItemWidth(160.0f);
-                                    if (ImGui::InputInt("Value", &iv)) {
-                                        v = static_cast<uint16_t>(std::clamp(iv, 0, 65535));
-                                        std::memcpy(buf.data(), &v, 2);
-                                        m_worldDirty = true;
-                                    }
-                                } else if (info.typeHint == "u8" && !buf.empty()) {
-                                    int iv = buf[0];
-                                    ImGui::SetNextItemWidth(160.0f);
-                                    if (ImGui::InputInt("Value", &iv)) {
-                                        buf[0] = static_cast<uint8_t>(std::clamp(iv, 0, 255));
-                                        m_worldDirty = true;
-                                    }
-                                } else if ((info.typeHint == "wstr" || info.typeHint == "struct_textbars") && buf.size() >= 2) {
-                                    size_t wc = buf.size() / 2;
-                                    std::wstring ws(wc, L'\0');
-                                    std::memcpy(ws.data(), buf.data(), wc * 2);
-                                    size_t nul = ws.find(L'\0');
-                                    if (nul != std::wstring::npos) ws.resize(nul);
-                                    std::string utf8 = WideToUtf8(ws);
-                                    ImGui::SetNextItemWidth(260.0f);
-                                    if (ImGui::InputText("Text", &utf8)) {
-                                        std::wstring nw = Utf8ToWide(utf8);
-                                        std::fill(buf.begin(), buf.end(), 0);
-                                        size_t copyChars = std::min(nw.size(), wc > 0 ? wc - 1 : 0);
-                                        if (copyChars > 0) std::memcpy(buf.data(), nw.data(), copyChars * 2);
-                                        m_worldDirty = true;
-                                    }
-                                } else {
-                                    std::string hex;
-                                    size_t showN = std::min<size_t>(buf.size(), 16);
-                                    for (size_t b = 0; b < showN; ++b) {
-                                        char tmp[4];
-                                        snprintf(tmp, sizeof(tmp), "%02X ", buf[b]);
-                                        hex += tmp;
-                                    }
-                                    if (buf.size() > 16) hex += "...";
-                                    ImGui::TextDisabled("%s", hex.c_str());
-                                }
-                                ImGui::PopID();
-                            }
-                            ImGui::TreePop();
-                        }
+                    if (ImGui::TreeNodeEx("Entity Fields", ImGuiTreeNodeFlags_DefaultOpen)) {
+                        auto& overrides = m_entityFieldTypeOverrides ? *m_entityFieldTypeOverrides : m_localEntityFieldTypeOverrides;
+                        RenderEntityExtraFieldsEditor(ent, ser, overrides, [this]() { m_worldDirty = true; });
+                        ImGui::TreePop();
                     }
                 }
             }
         }
+        ImGui::EndDisabled();
     }
     ImGui::End();
     if (!open && m_showInspectMenu) {
@@ -2742,22 +2720,32 @@ void VulkanNavigatorWindow::RenderInspectorWindow() {
 }
 
 void VulkanNavigatorWindow::RenderHelpMenu() {
-    ImGui::SetNextWindowSize(ImVec2(540, 0), ImGuiCond_Appearing);
+    ImGui::SetNextWindowSize(ImVec2(600, 0), ImGuiCond_Appearing);
     ImGui::SetNextWindowPos(ImVec2(m_swapchainExtent.width * 0.5f, m_swapchainExtent.height * 0.5f),
                             ImGuiCond_Always, ImVec2(0.5f, 0.5f));
     bool open = m_showHelpMenu;
     if (ImGui::Begin("3D Navigator Help & Settings [ESC]", &open, ImGuiWindowFlags_AlwaysAutoResize | ImGuiWindowFlags_NoCollapse)) {
-        ImGui::TextColored(ImVec4(0.45f, 0.85f, 1.0f, 1.0f), "Controls & Keybindings");
+        ImGui::TextColored(ImVec4(0.45f, 0.85f, 1.0f, 1.0f), "Navigation & Camera");
         ImGui::Separator();
-        ImGui::BulletText("W A S D : Move horizontally / forward-back (Shift = 3x speed)");
-        ImGui::BulletText("Mouse Wheel : Adjust fly speed | Tab : Toggle mouse cursor");
-        ImGui::BulletText("F : Toggle Freelook | R : Cycle Edit Mode | M : Per-Block Mode");
-        ImGui::BulletText("LMB / RMB : Place / Delete (or Link / Rotate depending on mode)");
-        ImGui::BulletText("Hold Shift (Build Mode) : Place block in air");
-        ImGui::BulletText("C : Block & Entity Catalog | X : Inspect Block | G : Eyedropper");
-        ImGui::BulletText("E : Activate Entity | [ / ] : Prev / Next Block ID");
-        ImGui::BulletText("Ctrl+Z : Undo | Ctrl+Y : Redo | Home : Reset Camera");
-        ImGui::BulletText("L : Entity Links | K : Skybox | B : Fullbright | ESC : This Menu");
+        ImGui::BulletText("W A S D : Fly forward/back & strafe (hold Shift = 3x speed)");
+        ImGui::BulletText("Mouse Wheel : Adjust fly speed | Tab : Toggle mouse look / cursor | Home : Reset camera");
+
+        ImGui::Spacing();
+        ImGui::TextColored(ImVec4(0.45f, 0.85f, 1.0f, 1.0f), "Edit Modes");
+        ImGui::Separator();
+        ImGui::BulletText("F : Toggle Freelook / last Edit Mode | R : Cycle all 5 modes | M : Toggle Normal / Per-Block Build");
+        ImGui::BulletText("Normal Build : LMB Place (auto-faces camera, warns on overwrite) | RMB Delete | Shift+LMB/RMB Air Replace / Air Clear");
+        ImGui::BulletText("Per-Block Build : LMB Place single block | RMB Delete single block | Shift+LMB/RMB Air Replace / Air Clear");
+        ImGui::BulletText("Link Mode : LMB Pick sender, then target to link | RMB Unlink sender->target (or clear all links if no sender)");
+        ImGui::BulletText("Rotate Mode : LMB / RMB Rotate CW / CCW in-place (warns on overwrite) | Shift+LMB/RMB Pivot 4-way around root");
+
+        ImGui::Spacing();
+        ImGui::TextColored(ImVec4(0.45f, 0.85f, 1.0f, 1.0f), "Tools, Menus & View");
+        ImGui::Separator();
+        ImGui::BulletText("C : Block & Entity Catalog | X : Inspect Block/Entity (rotation w/ overwrite check, links, typed fields & hex editor)");
+        ImGui::BulletText("G : Eyedropper (pick block & rotation) | E : Activate Entity (portal, text, door/light/breakable, signal chain)");
+        ImGui::BulletText("[ / ] : Prev / Next Block ID | Ctrl+Z / Ctrl+Y : Undo / Redo");
+        ImGui::BulletText("B : Fullbright | K : Skybox | L : Entity Links | ESC : Cancel prompt / Close menu / Toggle Help");
 
         ImGui::Spacing();
         ImGui::TextColored(ImVec4(0.45f, 0.85f, 1.0f, 1.0f), "Viewer Settings");
@@ -2827,6 +2815,7 @@ void VulkanNavigatorWindow::RenderConflictDialog() {
     ImGui::SetNextWindowPos(ImVec2(m_swapchainExtent.width * 0.5f, m_swapchainExtent.height * 0.5f),
                             ImGuiCond_Always, ImVec2(0.5f, 0.5f));
     ImGui::SetNextWindowSize(ImVec2(420, 0), ImGuiCond_Always);
+    ImGui::SetNextWindowFocus();
     if (ImGui::Begin("Confirm Block Overwrite", nullptr,
                      ImGuiWindowFlags_AlwaysAutoResize | ImGuiWindowFlags_NoCollapse | ImGuiWindowFlags_NoSavedSettings)) {
         ImGui::TextColored(ImVec4(1.0f, 0.65f, 0.25f, 1.0f), "Placement / Rotation Conflict");
@@ -2837,7 +2826,9 @@ void VulkanNavigatorWindow::RenderConflictDialog() {
         if (ImGui::Button("Confirm Overwrite", ImVec2(150, 0))) {
             PendingConflictAction act = m_pendingConflict;
             m_pendingConflict = PendingConflictAction{};
-            if (act.isRotate) {
+            if (act.isSetRot) {
+                SetBlockRotationAt(act.target, act.rot, act.isMultiBlock, true);
+            } else if (act.isRotate) {
                 RotateBlockAt(act.target, act.clockwise, act.isMultiBlock, true, act.inPlace);
             } else {
                 ExecutePlaceBlock(act.target, act.propId, act.rot, act.isMultiBlock);
@@ -3781,6 +3772,77 @@ void VulkanNavigatorWindow::RotateBlockAt(const vxl3_t& hit, bool clockwise, boo
         NavUndoEntry undo;
         undo.label = "Rotate Block";
         undo.blocks.push_back(VoxelBlockDiff{ hit, raw, newVal });
+        PushUndoEntry(std::move(undo));
+        m_worldDirty = true;
+        m_needMeshRebuild = true;
+    }
+}
+
+void VulkanNavigatorWindow::SetBlockRotationAt(const vxl3_t& coords, uint16_t newRot, bool wholeMultiBlock, bool bypassConflict) {
+    if (!m_world) return;
+    uint16_t raw = m_world->GetVoxelBlock(coords);
+    uint16_t propId = raw & VXL_PROP_BIT;
+    if (propId == 0) return;
+
+    CVoxelProp* prop = CVoxelProp::GetVoxelProp(propId);
+    uint16_t rot = (raw >> 12) & 0x3u;
+    newRot &= 3u;
+    if (newRot == rot) return;
+
+    if (wholeMultiBlock && prop && prop->m_pBlocks) {
+        if (!bypassConflict) {
+            std::unordered_set<uint32_t> selfCells;
+            CVoxelProp_MultiBlockBound oldBound;
+            oldBound.GetBound(&coords, prop, rot);
+            oldBound.ResetIndex();
+            while (oldBound.NextValidBlock()) {
+                const vxl3_t& c = oldBound.m_vxlWorldCoords;
+                selfCells.insert(static_cast<uint32_t>((c.x & 0x3FF) | ((c.y & 0x3FF) << 10) | ((c.z & 0x3FF) << 20)));
+            }
+            int conflicts = 0;
+            CVoxelProp_MultiBlockBound newBound;
+            newBound.GetBound(&coords, prop, newRot);
+            newBound.ResetIndex();
+            while (newBound.NextValidBlock()) {
+                const vxl3_t& c = newBound.m_vxlWorldCoords;
+                if (c.x < 0 || c.x >= VulkanChunkMesher::kWorldMaxX ||
+                    c.y < 0 || c.y >= VulkanChunkMesher::kWorldMaxY ||
+                    c.z < 0 || c.z >= VulkanChunkMesher::kWorldMaxZ) continue;
+                uint32_t key = static_cast<uint32_t>((c.x & 0x3FF) | ((c.y & 0x3FF) << 10) | ((c.z & 0x3FF) << 20));
+                if (selfCells.find(key) == selfCells.end() && (m_world->GetVoxelBlock(c) & VXL_PROP_BIT) != 0) {
+                    ++conflicts;
+                }
+            }
+            if (conflicts > 0) {
+                m_pendingConflict = PendingConflictAction{};
+                m_pendingConflict.active = true;
+                m_pendingConflict.isRotate = true;
+                m_pendingConflict.isSetRot = true;
+                m_pendingConflict.isMultiBlock = true;
+                m_pendingConflict.target = coords;
+                m_pendingConflict.propId = prop->m_usPropIDx;
+                m_pendingConflict.rot = newRot;
+                m_pendingConflict.conflictCount = conflicts;
+                m_pendingConflict.summary = "Setting rotation of " + prop->m_strPropJsonId + " to " + GetRotationLabel(newRot) + " will overwrite existing blocks.";
+                SetMouseLook(false);
+                return;
+            }
+        }
+
+        NavUndoEntry undo;
+        undo.label = "Set Block Rotation";
+        RemoveMultiBlockAt(coords, prop, rot, &undo.blocks);
+        PlaceMultiBlockAt(coords, prop, newRot, &undo.blocks);
+        m_world->EnsureEntityAt(coords);
+        PushUndoEntry(std::move(undo));
+        m_worldDirty = true;
+        m_needMeshRebuild = true;
+    } else {
+        uint16_t newVal = static_cast<uint16_t>((raw & ~0x3000u) | (newRot << 12));
+        m_world->SetVoxelBlock(coords, newVal);
+        NavUndoEntry undo;
+        undo.label = "Set Block Rotation";
+        undo.blocks.push_back(VoxelBlockDiff{ coords, raw, newVal });
         PushUndoEntry(std::move(undo));
         m_worldDirty = true;
         m_needMeshRebuild = true;

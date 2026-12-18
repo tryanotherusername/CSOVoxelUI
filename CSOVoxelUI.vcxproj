@@ -150,6 +150,7 @@
     <ClInclude Include="src\core\VoxelScript.h" />
     <ClInclude Include="src\core\VoxelWorld.h" />
     <ClInclude Include="src\ui\App.h" />
+    <ClInclude Include="src\ui\EntityFieldEditor.h" />
     <ClInclude Include="src\ui\FileDialog.h" />
     <ClInclude Include="src\render\VulkanLoader.h" />
     <ClInclude Include="src\render\TgaLoader.h" />
