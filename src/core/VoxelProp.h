@@ -261,6 +261,17 @@ struct CVoxelPropMatFace
 	VoxelRenderType m_iRenderType = VoxelRenderType::NONE;
 };
 
+struct VoxelCatalogItem
+{
+	uint16_t propId = 0;
+	std::string name;
+	int category = 4; // 0=Normal Blocks, 1=Decoration, 2=Characters, 3=Triggers & Entities, 4=Other
+	std::string icon;
+	int signal = 0;
+	int attribute = 0;
+	bool isDummy = false;
+};
+
 class CVoxelProp
 {
 public:
@@ -353,10 +364,12 @@ public:
 	static std::unordered_map<uint16_t, CVoxelProp*> g_umapProps;
 	static std::vector<CVoxelPropMatFace*> g_vecPropMatFaces;
 	static std::unordered_map<uint32_t, std::string> g_umapEntityTypeNames;
+	static std::vector<VoxelCatalogItem> g_vecCatalog;
 
 	static CVoxelProp* GetVoxelProp(uint16_t id);
 	static const char* GetEntityTypeName(VoxelEntityType type);
 	static bool LoadFromFile(const std::wstring& jsonPath, std::string* outError = nullptr);
+	static bool LoadCatalogFromCsv(const std::wstring& csvPath);
 	static void ClearAll();
 };
 

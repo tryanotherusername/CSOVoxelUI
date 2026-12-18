@@ -44,6 +44,8 @@ struct AppState
 	std::wstring pendingOpenPath;
 
 	bool InitResources(std::string& outError);
+	void LoadConfig();
+	void SaveConfig() const;
 	bool OpenFile(const std::wstring& path);
 	bool SaveCurrentFile(bool asVxl, const std::wstring& path);
 	void CloseWorld();
@@ -59,5 +61,10 @@ struct AppState
 	void RenderRawSectionsPanel();
 
 	VulkanNavigatorWindow navigator;
+	bool pendingOpenNavigator = false;
+	int fpsLimit = 0; // 0 = unlimited
+	float fovDeg = 65.0f;
+	bool fullbright = false;
+	std::wstring resourceDirPath;
 	std::wstring assetDirPath;
 };

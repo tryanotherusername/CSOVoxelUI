@@ -1,9 +1,34 @@
 #include "App.h"
 #include "FileDialog.h"
+#include "core/VoxelMapExporter.h"
 #include "imgui.h"
 
 void AppState::RenderMainWindow(bool& outShouldExit)
 {
+	if (navigator.IsOpen())
+	{
+		if (navigator.ConsumeWorldDirty())
+			MarkDirty();
+		bool cfgChanged = false;
+		if (navigator.GetFpsLimit() != fpsLimit)
+		{
+			fpsLimit = navigator.GetFpsLimit();
+			cfgChanged = true;
+		}
+		if (navigator.GetFov() != fovDeg)
+		{
+			fovDeg = navigator.GetFov();
+			cfgChanged = true;
+		}
+		if (navigator.GetFullbright() != fullbright)
+		{
+			fullbright = navigator.GetFullbright();
+			cfgChanged = true;
+		}
+		if (cfgChanged)
+			SaveConfig();
+	}
+
 	ImGuiViewport* vp = ImGui::GetMainViewport();
 	ImGui::SetNextWindowPos(vp->WorkPos);
 	ImGui::SetNextWindowSize(vp->WorkSize);
@@ -62,6 +87,18 @@ void AppState::RenderMainWindow(bool& outShouldExit)
 							statusText = "Export failed: " + err;
 					}
 				}
+				if (ImGui::MenuItem("Export GoldSrc .map...", nullptr, false, world.m_bLoaded))
+				{
+					std::wstring mapPath;
+					if (FileDialog::SaveMapFile(hwnd, mapPath))
+					{
+						std::string err;
+						if (VoxelMapExporter::ExportToMap(world, mapPath, err))
+							statusText = "Exported GoldSrc .map to " + WideToUtf8(mapPath);
+						else
+							statusText = "MAP export failed: " + err;
+					}
+				}
 				ImGui::Separator();
 				if (ImGui::MenuItem("Close", nullptr, false, world.m_bLoaded))
 				{
@@ -87,9 +124,9 @@ void AppState::RenderMainWindow(bool& outShouldExit)
 					{
 						statusText = "Please load a .vxl or .dec_data map file first.";
 					}
-					else if (!navigator.Open(&world, assetDirPath))
+					else
 					{
-						statusText = "Failed to open Vulkan navigator: " + navigator.GetLastError();
+						pendingOpenNavigator = true;
 					}
 				}
 				if (ImGui::MenuItem("Set CSO Folder..."))
@@ -98,13 +135,69 @@ void AppState::RenderMainWindow(bool& outShouldExit)
 					if (FileDialog::PickFolder(hwnd, folder))
 					{
 						assetDirPath = folder;
+						SaveConfig();
 						navigator.UpdateAssetPaths(assetDirPath);
 						if (navigator.IsOpen())
 							navigator.RequestRebuildMesh();
 						statusText = "CSO folder set to: " + WideToUtf8(assetDirPath);
 					}
 				}
+				{
+					std::string curFolderLabel = "CSO Folder: " + (assetDirPath.empty() ? std::string("(none)") : WideToUtf8(assetDirPath));
+					ImGui::MenuItem(curFolderLabel.c_str(), nullptr, false, false);
+				}
 				ImGui::Separator();
+				if (ImGui::BeginMenu("FPS Limit"))
+				{
+					const int presets[] = { 0, 30, 60, 120, 144, 240 };
+					for (int p : presets)
+					{
+						std::string lbl = (p == 0) ? "Unlimited" : (std::to_string(p) + " FPS");
+						if (ImGui::MenuItem(lbl.c_str(), nullptr, fpsLimit == p))
+						{
+							fpsLimit = p;
+							navigator.SetFpsLimit(fpsLimit);
+							SaveConfig();
+						}
+					}
+					ImGui::Separator();
+					ImGui::SetNextItemWidth(120.0f);
+					if (ImGui::InputInt("Custom", &fpsLimit, 10, 30))
+					{
+						fpsLimit = (fpsLimit < 0) ? 0 : (fpsLimit > 1000 ? 1000 : fpsLimit);
+						navigator.SetFpsLimit(fpsLimit);
+						SaveConfig();
+					}
+					ImGui::EndMenu();
+				}
+				if (ImGui::BeginMenu("FOV"))
+				{
+					const float presets[] = { 65.0f, 75.0f, 90.0f, 110.0f };
+					for (float p : presets)
+					{
+						std::string lbl = std::to_string(static_cast<int>(p)) + " deg";
+						if (ImGui::MenuItem(lbl.c_str(), nullptr, static_cast<int>(fovDeg + 0.5f) == static_cast<int>(p)))
+						{
+							fovDeg = p;
+							navigator.SetFov(fovDeg);
+							SaveConfig();
+						}
+					}
+					ImGui::Separator();
+					ImGui::SetNextItemWidth(140.0f);
+					if (ImGui::SliderFloat("Custom", &fovDeg, 30.0f, 120.0f, "%.0f deg"))
+					{
+						navigator.SetFov(fovDeg);
+						SaveConfig();
+					}
+					ImGui::EndMenu();
+				}
+				if (ImGui::MenuItem("Fullbright", nullptr, fullbright))
+				{
+					fullbright = !fullbright;
+					navigator.SetFullbright(fullbright);
+					SaveConfig();
+				}
 				if (ImGui::MenuItem("Rebuild 3D Mesh", nullptr, false, navigator.IsOpen()))
 				{
 					navigator.RequestRebuildMesh();

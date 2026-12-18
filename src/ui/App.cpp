@@ -2,6 +2,72 @@
 #include "core/VoxelProp.h"
 #include "core/VoxelEntity.h"
 #include <filesystem>
+#include <fstream>
+#include <jsoncons/json.hpp>
+
+void AppState::LoadConfig()
+{
+	namespace fs = std::filesystem;
+	fs::path cfgPath = fs::path(GetExeDirectoryW()) / L"csovoxelui_config.json";
+	assetDirPath = resourceDirPath;
+
+	std::ifstream ifs(cfgPath);
+	if (!ifs)
+		return;
+
+	try
+	{
+		jsoncons::json cfg = jsoncons::json::parse(ifs);
+		if (cfg.contains("cso_folder") && cfg["cso_folder"].is_string())
+		{
+			std::string folderUtf8 = cfg["cso_folder"].as_string();
+			if (!folderUtf8.empty())
+			{
+				std::wstring folderW = Utf8ToWide(folderUtf8);
+				std::error_code ec;
+				if (fs::is_directory(folderW, ec))
+					assetDirPath = folderW;
+			}
+		}
+		if (cfg.contains("fps_limit") && cfg["fps_limit"].is_number())
+		{
+			int v = cfg["fps_limit"].as<int>();
+			fpsLimit = (v < 0) ? 0 : (v > 1000 ? 1000 : v);
+		}
+		if (cfg.contains("fov") && cfg["fov"].is_number())
+		{
+			float f = static_cast<float>(cfg["fov"].as_double());
+			fovDeg = (f < 30.0f) ? 30.0f : (f > 120.0f ? 120.0f : f);
+		}
+		if (cfg.contains("fullbright") && cfg["fullbright"].is_bool())
+		{
+			fullbright = cfg["fullbright"].as_bool();
+		}
+	}
+	catch (...)
+	{
+	}
+}
+
+void AppState::SaveConfig() const
+{
+	namespace fs = std::filesystem;
+	fs::path cfgPath = fs::path(GetExeDirectoryW()) / L"csovoxelui_config.json";
+	try
+	{
+		jsoncons::ojson cfg;
+		cfg["cso_folder"] = WideToUtf8(assetDirPath);
+		cfg["fps_limit"] = fpsLimit;
+		cfg["fov"] = fovDeg;
+		cfg["fullbright"] = fullbright;
+		std::ofstream ofs(cfgPath, std::ios::trunc);
+		if (ofs)
+			cfg.dump_pretty(ofs);
+	}
+	catch (...)
+	{
+	}
+}
 
 bool AppState::InitResources(std::string& outError)
 {
@@ -25,13 +91,19 @@ bool AppState::InitResources(std::string& outError)
 		outError = "VoxelEntity.json: " + err;
 		return false;
 	}
+	CVoxelProp::LoadCatalogFromCsv((resDir / L"voxel_list.csv").wstring());
 	resourcesLoaded = true;
-	assetDirPath = resDir.wstring();
+	resourceDirPath = resDir.wstring();
+	LoadConfig();
 	return true;
 }
 
 bool AppState::OpenFile(const std::wstring& path)
 {
+	bool wasNavOpen = navigator.IsOpen();
+	if (wasNavOpen)
+		navigator.Close();
+
 	std::string err;
 	bool isVxl = true;
 	if (!world.LoadFile(path, isVxl, err))
@@ -51,9 +123,12 @@ bool AppState::OpenFile(const std::wstring& path)
 		" | Game Scripts: " + std::to_string(world.m_ScriptData.gameScripts.size()) +
 		" | UI Scripts: " + std::to_string(world.m_ScriptData.uiScripts.size());
 	UpdateWindowTitle();
-	if (navigator.IsOpen())
+	if (wasNavOpen)
 	{
-		navigator.RequestRebuildMesh();
+		navigator.SetFpsLimit(fpsLimit);
+		navigator.SetFov(fovDeg);
+		navigator.SetFullbright(fullbright);
+		navigator.Open(&world, assetDirPath);
 	}
 	return true;
 }

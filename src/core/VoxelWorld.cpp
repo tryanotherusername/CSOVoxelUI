@@ -454,6 +454,270 @@ bool CVoxelWorld::SetVoxelBlock(const vxl3_t& coords, uint16_t newValue)
 	return true;
 }
 
+bool CVoxelWorld::ResolveMultiBlockRoot(const vxl3_t& hit, vxl3_t& outRoot, CVoxelProp*& outProp, uint16_t& outRot) const
+{
+	uint16_t raw = GetVoxelBlock(hit);
+	uint16_t id = raw & VXL_PROP_BIT;
+	if (id == 0)
+	{
+		outRoot = hit;
+		outProp = nullptr;
+		outRot = 0;
+		return false;
+	}
+
+	CVoxelProp* prop = CVoxelProp::GetVoxelProp(id);
+	if (prop && prop->m_iIsDummyBlock != 0)
+	{
+		int encodedRoot = GetNeighborChunkCoords(&hit);
+		if (encodedRoot != 0)
+		{
+			DecodeCoords(encodedRoot, &outRoot);
+			uint16_t rootRaw = GetVoxelBlock(outRoot);
+			outProp = CVoxelProp::GetVoxelProp(rootRaw & VXL_PROP_BIT);
+			outRot = (rootRaw >> 12) & 0x3u;
+			return outProp != nullptr;
+		}
+	}
+
+	outRoot = hit;
+	outProp = prop;
+	outRot = (raw >> 12) & 0x3u;
+	return true;
+}
+
+CVoxelEntity* CVoxelWorld::GetEntityAt(const vxl3_t& coords) const
+{
+	uint32_t enc = EncodeCoords(&coords);
+	auto it = m_umapEntities.find(enc);
+	return (it != m_umapEntities.end()) ? it->second : nullptr;
+}
+
+CVoxelEntity* CVoxelWorld::EnsureEntityAt(const vxl3_t& coords)
+{
+	if (coords.x < 0 || coords.x >= g_vxlMaxWorldBlocks.x ||
+		coords.y < 0 || coords.y >= g_vxlMaxWorldBlocks.y ||
+		coords.z < 0 || coords.z >= g_vxlMaxWorldBlocks.z)
+		return nullptr;
+
+	vxl3_t cc = { coords.x / 16, coords.y / 16, coords.z / 16 };
+	CVoxelChunk* chunk = GetChunk(&cc);
+	if (!chunk || !chunk->m_pRawChunkData)
+		return nullptr;
+
+	vxl3_t local = { coords.x % 16, coords.y % 16, coords.z % 16 };
+	uint16_t* ptr = chunk->ReadChunkData(&local);
+	if (!ptr) return nullptr;
+
+	CVoxelProp* prop = CVoxelProp::GetVoxelProp(*ptr & VXL_PROP_BIT);
+	if (!prop || prop->m_iEntityType == VoxelEntityType::NONE)
+		return nullptr;
+
+	uint32_t enc = EncodeCoords(&coords);
+	if (auto it = m_umapEntities.find(enc); it != m_umapEntities.end() && it->second)
+	{
+		it->second->Set(&coords, ptr, prop);
+		return it->second;
+	}
+
+	CVoxelEntity* entity = new CVoxelEntity();
+	entity->Set(&coords, ptr, prop);
+	const CVoxelEntitySerialization* ser = CVoxelEntity::GetSerialization(static_cast<uint32_t>(prop->m_iEntityType));
+	if (ser)
+	{
+		entity->m_uVersion = ser->value;
+		entity->m_bParsedSchema = true;
+		for (const auto& info : ser->m_vecPersistExtra)
+		{
+			entity->m_vecExtraReads.emplace_back(info.size, 0);
+		}
+	}
+	m_umapEntities.emplace(enc, entity);
+	m_vecEntities.push_back(entity);
+	return entity;
+}
+
+void CVoxelWorld::MoveEntity(const vxl3_t& oldCoords, const vxl3_t& newCoords)
+{
+	if (oldCoords == newCoords)
+	{
+		EnsureEntityAt(newCoords);
+		return;
+	}
+
+	uint32_t oldEnc = EncodeCoords(&oldCoords);
+	auto it = m_umapEntities.find(oldEnc);
+	if (it == m_umapEntities.end() || !it->second)
+	{
+		EnsureEntityAt(newCoords);
+		return;
+	}
+
+	if (newCoords.x < 0 || newCoords.x >= g_vxlMaxWorldBlocks.x ||
+		newCoords.y < 0 || newCoords.y >= g_vxlMaxWorldBlocks.y ||
+		newCoords.z < 0 || newCoords.z >= g_vxlMaxWorldBlocks.z)
+		return;
+
+	vxl3_t cc = { newCoords.x / 16, newCoords.y / 16, newCoords.z / 16 };
+	CVoxelChunk* chunk = GetChunk(&cc);
+	if (!chunk || !chunk->m_pRawChunkData)
+		return;
+
+	vxl3_t local = { newCoords.x % 16, newCoords.y % 16, newCoords.z % 16 };
+	uint16_t* ptr = chunk->ReadChunkData(&local);
+	if (!ptr) return;
+
+	CVoxelProp* prop = CVoxelProp::GetVoxelProp(*ptr & VXL_PROP_BIT);
+	CVoxelEntity* ent = it->second;
+	m_umapEntities.erase(it);
+	ent->Set(&newCoords, ptr, prop ? prop : ent->m_pProp);
+
+	uint32_t newEnc = EncodeCoords(&newCoords);
+	m_umapEntities[newEnc] = ent;
+
+	int32_t oldEncI = static_cast<int32_t>(oldEnc);
+	int32_t newEncI = static_cast<int32_t>(newEnc);
+	for (CVoxelEntity* other : m_vecEntities)
+	{
+		if (!other) continue;
+		for (int i = 0; i < 5; ++i)
+		{
+			if (other->m_iEncodedCoordsSend[i] == oldEncI)
+				other->m_iEncodedCoordsSend[i] = newEncI;
+		}
+	}
+	RebuildEntityLinks();
+}
+
+void CVoxelWorld::RemoveEntityAt(const vxl3_t& coords)
+{
+	uint32_t enc = EncodeCoords(&coords);
+	auto it = m_umapEntities.find(enc);
+	if (it == m_umapEntities.end())
+		return;
+
+	CVoxelEntity* target = it->second;
+	m_umapEntities.erase(it);
+	m_vecEntities.erase(std::remove(m_vecEntities.begin(), m_vecEntities.end(), target), m_vecEntities.end());
+
+	for (CVoxelEntity* other : m_vecEntities)
+	{
+		if (!other) continue;
+		for (int i = 0; i < 5; ++i)
+		{
+			if (static_cast<uint32_t>(other->m_iEncodedCoordsSend[i]) == enc)
+				other->m_iEncodedCoordsSend[i] = 0;
+		}
+	}
+
+	delete target;
+	RebuildEntityLinks();
+}
+
+bool CVoxelWorld::LinkEntities(const vxl3_t& senderCoords, const vxl3_t& receiverCoords, std::string* outMsg)
+{
+	if (senderCoords == receiverCoords)
+	{
+		if (outMsg) *outMsg = "Cannot link entity to itself.";
+		return false;
+	}
+	CVoxelEntity* sender = GetEntityAt(senderCoords);
+	if (!sender)
+	{
+		if (outMsg) *outMsg = "Sender is not an entity.";
+		return false;
+	}
+	CVoxelEntity* receiver = GetEntityAt(receiverCoords);
+	if (!receiver)
+	{
+		if (outMsg) *outMsg = "Receiver is not an entity.";
+		return false;
+	}
+
+	const CVoxelEntitySerialization* sSer = sender->m_pProp
+		? CVoxelEntity::GetSerialization(static_cast<uint32_t>(sender->m_pProp->m_iEntityType))
+		: nullptr;
+	const CVoxelEntitySerialization* rSer = receiver->m_pProp
+		? CVoxelEntity::GetSerialization(static_cast<uint32_t>(receiver->m_pProp->m_iEntityType))
+		: nullptr;
+
+	if (sSer && !sSer->AllowSend)
+	{
+		if (outMsg) *outMsg = "Sender entity cannot send signals.";
+		return false;
+	}
+	if (rSer && !rSer->AllowReceive)
+	{
+		if (outMsg) *outMsg = "Receiver entity cannot receive signals.";
+		return false;
+	}
+
+	uint32_t recvEnc = EncodeCoords(&receiverCoords);
+	int maxSend = sSer ? static_cast<int>(std::min<uint32_t>(5u, sSer->maxSend)) : 5;
+	int freeSlot = -1;
+	for (int i = 0; i < maxSend; ++i)
+	{
+		if (static_cast<uint32_t>(sender->m_iEncodedCoordsSend[i]) == recvEnc)
+		{
+			if (outMsg) *outMsg = "Entities are already linked.";
+			return false;
+		}
+		if (sender->m_iEncodedCoordsSend[i] == 0 && freeSlot < 0)
+			freeSlot = i;
+	}
+	if (freeSlot < 0)
+	{
+		if (outMsg) *outMsg = "Sender has no free link slots.";
+		return false;
+	}
+
+	sender->m_iEncodedCoordsSend[freeSlot] = static_cast<int32_t>(recvEnc);
+	RebuildEntityLinks();
+	if (outMsg) *outMsg = "Linked entities.";
+	return true;
+}
+
+bool CVoxelWorld::UnlinkEntities(const vxl3_t& senderCoords, const vxl3_t& receiverCoords, std::string* outMsg)
+{
+	CVoxelEntity* sender = GetEntityAt(senderCoords);
+	if (!sender)
+	{
+		if (outMsg) *outMsg = "Sender is not an entity.";
+		return false;
+	}
+
+	bool removed = false;
+	if (senderCoords == receiverCoords)
+	{
+		for (int i = 0; i < 5; ++i)
+		{
+			if (sender->m_iEncodedCoordsSend[i] != 0)
+			{
+				sender->m_iEncodedCoordsSend[i] = 0;
+				removed = true;
+			}
+		}
+		if (outMsg) *outMsg = removed ? "Cleared all outgoing links." : "No outgoing links to clear.";
+	}
+	else
+	{
+		uint32_t recvEnc = EncodeCoords(&receiverCoords);
+		for (int i = 0; i < 5; ++i)
+		{
+			if (static_cast<uint32_t>(sender->m_iEncodedCoordsSend[i]) == recvEnc)
+			{
+				sender->m_iEncodedCoordsSend[i] = 0;
+				removed = true;
+			}
+		}
+		if (outMsg) *outMsg = removed ? "Unlinked entities." : "Link not found.";
+	}
+
+	if (removed)
+		RebuildEntityLinks();
+	return removed;
+}
+
 bool CVoxelWorld::SaveFile(const std::wstring& path, bool asVxl, std::string& outError)
 {
 	if (!m_bLoaded)

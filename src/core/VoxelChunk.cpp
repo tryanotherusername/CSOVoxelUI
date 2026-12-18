@@ -135,11 +135,15 @@ void CVoxelChunk::SetEmptyChunkNeighbor(const vxl3_t* coords, const vxl3_t* chun
 
 	int index = (coords->z % 16) * 256 + (coords->y % 16) * 16 + (coords->x % 16);
 
-	int vX = ((2 * std::abs(xDiff)) | (xDiff >> 31));
-	int vY = 16 * ((2 * std::abs(yDiff)) | (yDiff >> 31));
-	int vZ = 256 * ((2 * std::abs(zDiff)) | (zDiff >> 31));
+	uint16_t packed = 1u;
+	if (xDiff < 0) packed |= (1u << 1);
+	packed |= static_cast<uint16_t>((std::abs(xDiff) & 0xF) << 2);
+	if (yDiff < 0) packed |= (1u << 6);
+	packed |= static_cast<uint16_t>((std::abs(yDiff) & 0xF) << 7);
+	if (zDiff < 0) packed |= (1u << 11);
+	packed |= static_cast<uint16_t>((std::abs(zDiff) & 0xF) << 12);
 
-	m_pChunkNeighbor[index] = static_cast<uint16_t>(vX | vY | vZ | 1);
+	m_pChunkNeighbor[index] = packed;
 }
 
 uint16_t* CVoxelChunk::ReadChunkData(const vxl3_t* coords) const

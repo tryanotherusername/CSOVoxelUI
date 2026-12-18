@@ -52,6 +52,25 @@ namespace FileDialog
 		return false;
 	}
 
+	bool SaveMapFile(HWND owner, std::wstring& outPath)
+	{
+		wchar_t buf[MAX_PATH] = L"export.map";
+		OPENFILENAMEW ofn{};
+		ofn.lStructSize = sizeof(ofn);
+		ofn.hwndOwner = owner;
+		ofn.lpstrFilter = L"GoldSrc Map Files (*.map)\0*.map\0All Files (*.*)\0*.*\0";
+		ofn.lpstrDefExt = L"map";
+		ofn.lpstrFile = buf;
+		ofn.nMaxFile = MAX_PATH;
+		ofn.Flags = OFN_OVERWRITEPROMPT | OFN_PATHMUSTEXIST | OFN_NOCHANGEDIR;
+		if (GetSaveFileNameW(&ofn))
+		{
+			outPath = buf;
+			return true;
+		}
+		return false;
+	}
+
 	bool SaveJsonExportBase(HWND owner, std::wstring& outBasePathNoExt)
 	{
 		wchar_t buf[MAX_PATH] = L"export";

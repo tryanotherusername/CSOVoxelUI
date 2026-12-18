@@ -31,6 +31,11 @@ public:
 
     std::vector<uint16_t> matFaceToTexID;
     std::unordered_map<uint16_t, int32_t> propToMdlIdx;
+    std::unordered_map<uint16_t, uint16_t> propToBillboardTexID;
+    std::vector<bool> texHasAlpha;
+    std::unordered_set<uint16_t> loadedBlockIds;
+    uint16_t skyTexIDs[6]{}; // rt, lf, bk, ft, up, dn
+    bool hasSkybox = false;
 
     bool assetDirFound = false;
     bool archivesMounted = false;
@@ -47,6 +52,11 @@ public:
         mdlMeshes.clear();
         matFaceToTexID.clear();
         propToMdlIdx.clear();
+        propToBillboardTexID.clear();
+        texHasAlpha.clear();
+        loadedBlockIds.clear();
+        std::fill(std::begin(skyTexIDs), std::end(skyTexIDs), uint16_t(0));
+        hasSkybox = false;
         m_texPathCache.clear();
         m_mdlPathCache.clear();
 
@@ -201,9 +211,195 @@ public:
                 ++fallbackMdlCount;
             }
         }
+
+        // 3. Resolve billboard textures
+        for (uint16_t blockId : activeBlockIds) {
+            CVoxelProp* prop = CVoxelProp::GetVoxelProp(blockId);
+            if (!prop || prop->m_strBillBoardFileName.empty()) continue;
+            if (prop->m_bDisplayType == VoxelDisplayType::BILLBOARD ||
+                prop->m_bDisplayType == VoxelDisplayType::MDL_AND_BILLBOARD) {
+                uint16_t texId = LoadOrGetTga(csoRoot, prop->m_strBillBoardFileName, maxTextures);
+                propToBillboardTexID[blockId] = texId;
+                if (texId == 0) ++fallbackTgaCount;
+                else ++loadedTgaCount;
+            }
+        }
+
+        // 4. Resolve skybox textures (gfx/env/<skyname><suffix>.tga or <skyname>_<suffix>.tga)
+        {
+            static const char* kSkySuffixes[6] = { "rt", "lf", "bk", "ft", "up", "dn" };
+            std::string skyName = world.m_GlobalData.m_strSkyName.empty()
+                                      ? std::string("desert")
+                                      : world.m_GlobalData.m_strSkyName;
+            for (int i = 0; i < 6; ++i) {
+                uint16_t tid = LoadOrGetTga(csoRoot, "gfx/env/" + skyName + kSkySuffixes[i] + ".tga", maxTextures);
+                if (tid == 0) {
+                    tid = LoadOrGetTga(csoRoot, "gfx/env/" + skyName + "_" + kSkySuffixes[i] + ".tga", maxTextures);
+                }
+                skyTexIDs[i] = tid;
+                if (tid != 0) hasSkybox = true;
+            }
+        }
+
+        // 5. Compute alpha presence per texture
+        UpdateTexHasAlpha(0);
+        loadedBlockIds.insert(activeBlockIds.begin(), activeBlockIds.end());
+    }
+
+    bool EnsureBlockLoaded(uint16_t blockId,
+                           const std::filesystem::path& csoRoot,
+                           uint32_t maxTextures,
+                           bool& outTexAdded,
+                           bool& outMdlAdded) {
+        outTexAdded = false;
+        outMdlAdded = false;
+        if (blockId == 0 || loadedBlockIds.count(blockId)) return false;
+
+        CVoxelProp* prop = CVoxelProp::GetVoxelProp(blockId);
+        if (!prop) {
+            loadedBlockIds.insert(blockId);
+            return false;
+        }
+
+        const size_t prevTexCount = allTextures.size();
+        const size_t prevMdlVertCount = allMdlVertices.size();
+        const auto& faces = CVoxelProp::g_vecPropMatFaces;
+        if (matFaceToTexID.size() < faces.size()) {
+            matFaceToTexID.resize(faces.size(), 0);
+        }
+
+        for (int f = 0; f < 6; ++f) {
+            int faceIdx = prop->m_pMatFace[f];
+            if (faceIdx <= 0 || static_cast<size_t>(faceIdx) >= faces.size()) continue;
+            if (matFaceToTexID[faceIdx] != 0) continue;
+            const CVoxelPropMatFace* mf = faces[faceIdx];
+            if (!mf || mf->m_strTexture1.empty()) continue;
+            if (m_texPathCache.find(mf->m_strTexture1) != m_texPathCache.end()) {
+                matFaceToTexID[faceIdx] = m_texPathCache[mf->m_strTexture1];
+                continue;
+            }
+            uint16_t texId = LoadOrGetTga(csoRoot, mf->m_strTexture1, maxTextures);
+            matFaceToTexID[faceIdx] = texId;
+            if (texId == 0) ++fallbackTgaCount;
+            else ++loadedTgaCount;
+        }
+
+        bool isMdlProp = !prop->m_strModelFileName.empty() ||
+                         prop->m_bDisplayType == VoxelDisplayType::MDL ||
+                         prop->m_bDisplayType == VoxelDisplayType::MDL_AND_BILLBOARD;
+        if (isMdlProp && propToMdlIdx.find(blockId) == propToMdlIdx.end()) {
+            if ((!assetDirFound && !archivesMounted) || prop->m_strModelFileName.empty()) {
+                propToMdlIdx[blockId] = 0;
+                ++fallbackMdlCount;
+            } else {
+                std::string key = prop->m_strModelFileName + "#" +
+                                  std::to_string(prop->m_iPart) + "#" +
+                                  std::to_string(prop->m_iSubModel) + "#" +
+                                  std::to_string(prop->m_iSkin) + "#" +
+                                  std::to_string(prop->m_iSequence);
+                if (auto it = m_mdlPathCache.find(key); it != m_mdlPathCache.end()) {
+                    propToMdlIdx[blockId] = it->second;
+                } else {
+                    std::vector<uint8_t> mdlBytes;
+                    std::string resolvedName;
+                    if (!ReadAssetBytes(csoRoot, prop->m_strModelFileName, ".mdl", mdlBytes, resolvedName)) {
+                        m_mdlPathCache[key] = 0;
+                        propToMdlIdx[blockId] = 0;
+                        ++fallbackMdlCount;
+                    } else {
+                        std::vector<uint8_t> extTexBytes;
+                        const std::vector<uint8_t>* extTexPtr = nullptr;
+                        if (mdlBytes.size() >= 184) {
+                            int32_t numTextures = 0;
+                            std::memcpy(&numTextures, mdlBytes.data() + 180, sizeof(int32_t));
+                            if (numTextures == 0) {
+                                std::filesystem::path mp(prop->m_strModelFileName);
+                                std::string extName = (mp.parent_path() / (mp.stem().string() + "T.mdl")).generic_string();
+                                std::string dummy;
+                                if (ReadAssetBytes(csoRoot, extName, ".mdl", extTexBytes, dummy)) {
+                                    extTexPtr = &extTexBytes;
+                                }
+                            }
+                        }
+                        try {
+                            uint32_t baseTexID = static_cast<uint32_t>(allTextures.size());
+                            MdlModelData mdl = GoldSrcMdlLoader::LoadFromMemory(
+                                mdlBytes, extTexPtr, baseTexID, prop->m_iPart, prop->m_iSubModel, prop->m_iSkin, resolvedName, prop->m_iSequence);
+                            if (mdl.vertices.empty()) {
+                                m_mdlPathCache[key] = 0;
+                                propToMdlIdx[blockId] = 0;
+                                ++fallbackMdlCount;
+                            } else {
+                                uint32_t addedTexCount = 0;
+                                for (auto& t : mdl.textures) {
+                                    if (allTextures.size() < maxTextures) {
+                                        allTextures.push_back(std::move(t));
+                                        ++addedTexCount;
+                                    } else {
+                                        break;
+                                    }
+                                }
+                                for (auto& v : mdl.vertices) {
+                                    if (v.texID >= baseTexID + addedTexCount || v.texID >= maxTextures) {
+                                        v.texID = 0;
+                                    }
+                                }
+                                MdlMeshRange range{};
+                                range.firstVertex = static_cast<uint32_t>(allMdlVertices.size());
+                                range.vertexCount = static_cast<uint32_t>(mdl.vertices.size());
+                                allMdlVertices.insert(allMdlVertices.end(), mdl.vertices.begin(), mdl.vertices.end());
+                                int32_t meshIdx = static_cast<int32_t>(mdlMeshes.size());
+                                mdlMeshes.push_back(range);
+                                m_mdlPathCache[key] = meshIdx;
+                                propToMdlIdx[blockId] = meshIdx;
+                                ++loadedMdlCount;
+                            }
+                        } catch (...) {
+                            m_mdlPathCache[key] = 0;
+                            propToMdlIdx[blockId] = 0;
+                            ++fallbackMdlCount;
+                        }
+                    }
+                }
+            }
+        }
+
+        if (!prop->m_strBillBoardFileName.empty() &&
+            (prop->m_bDisplayType == VoxelDisplayType::BILLBOARD ||
+             prop->m_bDisplayType == VoxelDisplayType::MDL_AND_BILLBOARD) &&
+            propToBillboardTexID.find(blockId) == propToBillboardTexID.end()) {
+            uint16_t texId = LoadOrGetTga(csoRoot, prop->m_strBillBoardFileName, maxTextures);
+            propToBillboardTexID[blockId] = texId;
+            if (texId == 0) ++fallbackTgaCount;
+            else ++loadedTgaCount;
+        }
+
+        if (allTextures.size() > prevTexCount) {
+            UpdateTexHasAlpha(prevTexCount);
+            outTexAdded = true;
+        }
+        if (allMdlVertices.size() > prevMdlVertCount) {
+            outMdlAdded = true;
+        }
+        loadedBlockIds.insert(blockId);
+        return true;
     }
 
 private:
+    void UpdateTexHasAlpha(size_t startIdx) {
+        texHasAlpha.resize(allTextures.size(), false);
+        for (size_t i = startIdx; i < allTextures.size(); ++i) {
+            const auto& px = allTextures[i].rgbaPixels;
+            bool hasA = false;
+            for (size_t p = 3; p < px.size(); p += 4) {
+                if (px[p] < 250) {
+                    hasA = true;
+                    break;
+                }
+            }
+            texHasAlpha[i] = hasA;
+        }
+    }
     csoarc::GameArchives m_archives;
     std::filesystem::path m_mountedRoot;
     std::unordered_map<std::string, uint16_t> m_texPathCache;
@@ -248,6 +444,7 @@ private:
         m_mountedRoot = archivesMounted ? candidate : std::filesystem::path();
     }
 
+public:
     bool ReadAssetBytes(const std::filesystem::path& root,
                         const std::string& relName,
                         const char* defaultExt,

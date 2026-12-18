@@ -1,6 +1,7 @@
 #include "ui/App.h"
 #include "core/VoxelChunk.h"
 #include "core/VoxelProp.h"
+#include "core/VoxelMapExporter.h"
 #include "imgui.h"
 #include "backends/imgui_impl_win32.h"
 #include "backends/imgui_impl_dx11.h"
@@ -90,7 +91,7 @@ static LRESULT WINAPI WndProc(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam)
 	switch (msg)
 	{
 	case WM_SIZE:
-		if (g_pd3dDevice != nullptr && wParam != SIZE_MINIMIZED)
+		if (g_pd3dDevice != nullptr && wParam != SIZE_MINIMIZED && LOWORD(lParam) > 0 && HIWORD(lParam) > 0)
 		{
 			CleanupRenderTarget();
 			g_pSwapChain->ResizeBuffers(0, (UINT)LOWORD(lParam), (UINT)HIWORD(lParam), DXGI_FORMAT_UNKNOWN, 0);
@@ -292,6 +293,53 @@ int WINAPI wWinMain(HINSTANCE hInstance, HINSTANCE, LPWSTR, int)
 		LocalFree(argv);
 		return RunSelfTest(path);
 	}
+	if (argv && argc >= 4 && wcscmp(argv[1], L"--export-map") == 0)
+	{
+		std::wstring inPath = argv[2];
+		std::wstring outPath = argv[3];
+		LocalFree(argv);
+		AppState app;
+		std::string err;
+		if (!app.InitResources(err) || !app.OpenFile(inPath)) return 1;
+		return VoxelMapExporter::ExportToMap(app.world, outPath, err) ? 0 : 2;
+	}
+	if (argv && argc >= 3 && wcscmp(argv[1], L"--test-nav") == 0)
+	{
+		std::wstring inPath = argv[2];
+		std::wstring csoDir = (argc >= 4) ? argv[3] : L"";
+		LocalFree(argv);
+		if (AttachConsole(ATTACH_PARENT_PROCESS))
+		{
+			FILE* fp = nullptr;
+			freopen_s(&fp, "CONOUT$", "w", stdout);
+			freopen_s(&fp, "CONOUT$", "w", stderr);
+		}
+		AppState app;
+		std::string err;
+		if (!app.InitResources(err)) { printf("[TEST-NAV] InitResources failed: %s\n", err.c_str()); return 1; }
+		if (!app.OpenFile(inPath)) { printf("[TEST-NAV] OpenFile failed: %s\n", app.statusText.c_str()); return 2; }
+		if (!app.navigator.Open(&app.world, csoDir)) {
+			printf("[TEST-NAV] navigator.Open failed: %s\n", app.navigator.GetLastError().c_str());
+			return 3;
+		}
+		DWORD startTick = GetTickCount();
+		while (GetTickCount() - startTick < 1500 && app.navigator.IsOpen()) {
+			MSG navMsg;
+			while (PeekMessageW(&navMsg, nullptr, 0U, 0U, PM_REMOVE)) {
+				TranslateMessage(&navMsg);
+				DispatchMessageW(&navMsg);
+			}
+			app.navigator.Tick();
+			Sleep(16);
+		}
+		if (!app.navigator.IsOpen()) {
+			printf("[TEST-NAV] navigator exited early: %s\n", app.navigator.GetLastError().c_str());
+			return 4;
+		}
+		app.navigator.Close();
+		printf("[TEST-NAV] PASS\n");
+		return 0;
+	}
 
 	WNDCLASSEXW wc{ sizeof(wc), CS_CLASSDC, WndProc, 0L, 0L, hInstance, nullptr, nullptr, nullptr, nullptr, L"CSOVoxelUI", nullptr };
 	RegisterClassExW(&wc);
@@ -351,6 +399,7 @@ int WINAPI wWinMain(HINSTANCE hInstance, HINSTANCE, LPWSTR, int)
 	if (argv) LocalFree(argv);
 
 	bool done = false;
+	ULONGLONG lastMainUiTick = 0;
 	while (!done)
 	{
 		MSG msg;
@@ -363,21 +412,41 @@ int WINAPI wWinMain(HINSTANCE hInstance, HINSTANCE, LPWSTR, int)
 		}
 		if (done) break;
 
-		ImGui_ImplDX11_NewFrame();
-		ImGui_ImplWin32_NewFrame();
-		ImGui::NewFrame();
+		ULONGLONG nowTick = GetTickCount64();
+		bool navFocused = app.navigator.IsOpen() && GetForegroundWindow() != hwnd;
+		bool renderMainUi = !IsIconic(hwnd) && (!navFocused || (nowTick - lastMainUiTick) >= 100);
+		if (renderMainUi)
+		{
+			lastMainUiTick = nowTick;
+			ImGui_ImplDX11_NewFrame();
+			ImGui_ImplWin32_NewFrame();
+			ImGui::NewFrame();
 
-		bool shouldExit = false;
-		app.RenderMainWindow(shouldExit);
-		if (shouldExit)
-			done = true;
+			bool shouldExit = false;
+			app.RenderMainWindow(shouldExit);
+			if (shouldExit)
+				done = true;
 
-		ImGui::Render();
-		const float clearColor[4] = { 0.10f, 0.10f, 0.12f, 1.00f };
-		g_pd3dDeviceContext->OMSetRenderTargets(1, &g_mainRenderTargetView, nullptr);
-		g_pd3dDeviceContext->ClearRenderTargetView(g_mainRenderTargetView, clearColor);
-		ImGui_ImplDX11_RenderDrawData(ImGui::GetDrawData());
-		g_pSwapChain->Present(1, 0);
+			ImGui::Render();
+			const float clearColor[4] = { 0.10f, 0.10f, 0.12f, 1.00f };
+			g_pd3dDeviceContext->OMSetRenderTargets(1, &g_mainRenderTargetView, nullptr);
+			g_pd3dDeviceContext->ClearRenderTargetView(g_mainRenderTargetView, clearColor);
+			ImGui_ImplDX11_RenderDrawData(ImGui::GetDrawData());
+			g_pSwapChain->Present(app.navigator.IsOpen() ? 0 : 1, 0);
+		}
+
+		if (app.pendingOpenNavigator)
+		{
+			app.pendingOpenNavigator = false;
+			app.navigator.SetFpsLimit(app.fpsLimit);
+			app.navigator.SetFov(app.fovDeg);
+			app.navigator.SetFullbright(app.fullbright);
+			if (app.world.m_bLoaded && !app.navigator.Open(&app.world, app.assetDirPath))
+				app.statusText = "Failed to open Vulkan navigator: " + app.navigator.GetLastError();
+		}
+
+		if (app.navigator.IsOpen())
+			app.navigator.Tick();
 	}
 
 	g_pApp = nullptr;

@@ -70,6 +70,13 @@ public:
 
 	uint16_t GetVoxelBlock(const vxl3_t& coords) const;
 	bool SetVoxelBlock(const vxl3_t& coords, uint16_t newValue);
+	bool ResolveMultiBlockRoot(const vxl3_t& hit, vxl3_t& outRoot, CVoxelProp*& outProp, uint16_t& outRot) const;
+	CVoxelEntity* GetEntityAt(const vxl3_t& coords) const;
+	CVoxelEntity* EnsureEntityAt(const vxl3_t& coords);
+	void MoveEntity(const vxl3_t& oldCoords, const vxl3_t& newCoords);
+	void RemoveEntityAt(const vxl3_t& coords);
+	bool LinkEntities(const vxl3_t& senderCoords, const vxl3_t& receiverCoords, std::string* outMsg = nullptr);
+	bool UnlinkEntities(const vxl3_t& senderCoords, const vxl3_t& receiverCoords, std::string* outMsg = nullptr);
 	void RebuildEntityLinks();
 
 private:

@@ -5,6 +5,7 @@
 std::unordered_map<uint16_t, CVoxelProp*> CVoxelProp::g_umapProps;
 std::vector<CVoxelPropMatFace*> CVoxelProp::g_vecPropMatFaces;
 std::unordered_map<uint32_t, std::string> CVoxelProp::g_umapEntityTypeNames;
+std::vector<VoxelCatalogItem> CVoxelProp::g_vecCatalog;
 
 CVoxelProp::~CVoxelProp()
 {
@@ -36,6 +37,7 @@ void CVoxelProp::ClearAll()
 		delete f;
 	g_vecPropMatFaces.clear();
 	g_umapEntityTypeNames.clear();
+	g_vecCatalog.clear();
 }
 
 template<typename T>
@@ -201,33 +203,34 @@ bool CVoxelProp::LoadFromFile(const std::wstring& jsonPath, std::string* outErro
 					if (item["mat"].contains("render_type"))
 						renderType = umapRenderType[item["mat"]["render_type"].as_string()];
 
-					int faceIdx = 0;
-					for (const auto& mat : item["mat"].object_range())
+					static const char* kFaceNames[6] = { "top", "bottom", "front", "back", "right", "left" };
+					for (int faceIdx = 0; faceIdx < 6; ++faceIdx)
 					{
-						if (mat.value().is_object() && faceIdx < 6)
+						if (item["mat"].contains(kFaceNames[faceIdx]) && item["mat"][kFaceNames[faceIdx]].is_object())
 						{
+							const auto& matObj = item["mat"][kFaceNames[faceIdx]];
 							CVoxelPropMatFace* matface = new CVoxelPropMatFace();
 							matface->m_iRenderType = renderType;
-							if (mat.value().contains("texture1"))
-								matface->m_strTexture1 = mat.value()["texture1"].as_string();
-							if (mat.value().contains("texture2"))
-								matface->m_strTexture2 = mat.value()["texture2"].as_string();
-							if (mat.value().contains("gridstep_W"))
-								matface->m_iGirdStep_W = mat.value()["gridstep_W"].as<int>();
-							if (mat.value().contains("gridstep_H"))
-								matface->m_iGirdStep_H = mat.value()["gridstep_H"].as<int>();
-							if (mat.value().contains("shuffle"))
-								matface->m_bShuffle = mat.value()["shuffle"].as<bool>();
-							if (mat.value().contains("blend"))
-								matface->m_iBlend = umapBlendType[mat.value()["blend"].as_string()];
-							if (mat.value().contains("text"))
-								matface->m_bText = mat.value()["text"].as<bool>();
-							if (mat.value().contains("swap"))
-								matface->m_bSwap = mat.value()["swap"].as<bool>();
+							if (matObj.contains("texture1"))
+								matface->m_strTexture1 = matObj["texture1"].as_string();
+							if (matObj.contains("texture2"))
+								matface->m_strTexture2 = matObj["texture2"].as_string();
+							if (matObj.contains("gridstep_W"))
+								matface->m_iGirdStep_W = matObj["gridstep_W"].as<int>();
+							if (matObj.contains("gridstep_H"))
+								matface->m_iGirdStep_H = matObj["gridstep_H"].as<int>();
+							if (matObj.contains("shuffle"))
+								matface->m_bShuffle = matObj["shuffle"].as<bool>();
+							if (matObj.contains("blend"))
+								matface->m_iBlend = umapBlendType[matObj["blend"].as_string()];
+							if (matObj.contains("text"))
+								matface->m_bText = matObj["text"].as<bool>();
+							if (matObj.contains("swap"))
+								matface->m_bSwap = matObj["swap"].as<bool>();
 							matface->m_bIsClip = prop->m_bIsClip;
 
 							g_vecPropMatFaces.push_back(matface);
-							prop->m_pMatFace[faceIdx++] = (int)g_vecPropMatFaces.size() - 1;
+							prop->m_pMatFace[faceIdx] = (int)g_vecPropMatFaces.size() - 1;
 						}
 					}
 				}
@@ -360,6 +363,108 @@ bool CVoxelProp::LoadFromFile(const std::wstring& jsonPath, std::string* outErro
 	{
 		if (outError) *outError = ex.what();
 		return false;
+	}
+
+	return true;
+}
+
+static std::vector<std::string> ParseCsvLine(const std::string& line)
+{
+	std::vector<std::string> cols;
+	std::string cur;
+	bool inQuotes = false;
+	for (size_t i = 0; i < line.size(); ++i)
+	{
+		char ch = line[i];
+		if (ch == '"')
+		{
+			if (inQuotes && i + 1 < line.size() && line[i + 1] == '"')
+			{
+				cur.push_back('"');
+				++i;
+			}
+			else
+			{
+				inQuotes = !inQuotes;
+			}
+		}
+		else if (ch == ',' && !inQuotes)
+		{
+			cols.push_back(std::move(cur));
+			cur.clear();
+		}
+		else if (ch != '\r')
+		{
+			cur.push_back(ch);
+		}
+	}
+	cols.push_back(std::move(cur));
+	return cols;
+}
+
+bool CVoxelProp::LoadCatalogFromCsv(const std::wstring& csvPath)
+{
+	g_vecCatalog.clear();
+	std::unordered_set<uint16_t> seenIds;
+
+	std::ifstream is(csvPath);
+	if (is)
+	{
+		std::string line;
+		bool firstLine = true;
+		while (std::getline(is, line))
+		{
+			if (firstLine)
+			{
+				firstLine = false;
+				continue;
+			}
+			if (line.empty()) continue;
+			auto cols = ParseCsvLine(line);
+			if (cols.size() < 4 || cols[0].empty()) continue;
+
+			uint16_t id = static_cast<uint16_t>(std::strtoul(cols[0].c_str(), nullptr, 10));
+			if (id == 0 || seenIds.count(id)) continue;
+			CVoxelProp* prop = GetVoxelProp(id);
+			if (!prop) continue;
+
+			VoxelCatalogItem item{};
+			item.propId = id;
+			item.name = cols[1].empty() ? prop->m_strPropJsonId : cols[1];
+			item.category = cols[2].empty() ? 0 : std::atoi(cols[2].c_str());
+			if (item.category < 0 || item.category > 3) item.category = 4;
+			item.icon = cols[3];
+			if (cols.size() > 6 && !cols[6].empty()) item.signal = std::atoi(cols[6].c_str());
+			if (cols.size() > 7 && !cols[7].empty()) item.attribute = std::atoi(cols[7].c_str());
+			item.isDummy = (prop->m_iIsDummyBlock != 0);
+
+			g_vecCatalog.push_back(std::move(item));
+			seenIds.insert(id);
+		}
+	}
+
+	std::vector<uint16_t> extraIds;
+	extraIds.reserve(g_umapProps.size());
+	for (const auto& kv : g_umapProps)
+	{
+		if (kv.first != 0 && !seenIds.count(kv.first))
+			extraIds.push_back(kv.first);
+	}
+	std::sort(extraIds.begin(), extraIds.end());
+
+	for (uint16_t id : extraIds)
+	{
+		CVoxelProp* prop = GetVoxelProp(id);
+		if (!prop) continue;
+		VoxelCatalogItem item{};
+		item.propId = id;
+		item.name = prop->m_strPropJsonId;
+		item.isDummy = (prop->m_iIsDummyBlock != 0);
+		if (!item.isDummy && prop->m_iEntityType != VoxelEntityType::NONE)
+			item.category = 3;
+		else
+			item.category = 4;
+		g_vecCatalog.push_back(std::move(item));
 	}
 
 	return true;
