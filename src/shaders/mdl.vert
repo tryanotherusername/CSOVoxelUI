@@ -35,7 +35,8 @@ void main() {
     vec3 rotNorm = normalize(vec3(inNormal.x * c - inNormal.y * s, inNormal.x * s + inNormal.y * c, inNormal.z));
 
     vec3 sunDir = normalize(vec3(0.4, 0.5, 0.8));
-    outLight = clamp(dot(rotNorm, sunDir) * 0.55 + 0.45, 0.25, 1.0);
+    float lit = clamp(dot(rotNorm, sunDir) * 0.55 + 0.45, 0.25, 1.0);
+    outLight = (inst.scaleAlphaMesh.w > 0.5) ? 1.0 : lit;
     outUV = inUV;
     outTexID = inTexID;
     outAlpha = inst.scaleAlphaMesh.y;

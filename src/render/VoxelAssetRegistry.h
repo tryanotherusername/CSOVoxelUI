@@ -20,7 +20,7 @@ struct MdlMeshRange {
 
 struct MdlInstanceGPU {
     float posAndYaw[4];        // xyz = world position (GoldSrc units), w = yaw radians
-    float scaleAlphaMesh[4];   // x = scale, y = alpha, z = uintBitsToFloat(meshIdx), w = 0
+    float scaleAlphaMesh[4];   // x = scale, y = alpha, z = uintBitsToFloat(meshIdx), w = fullbright (1.0f or 0.0f)
 };
 
 class VoxelAssetRegistry {

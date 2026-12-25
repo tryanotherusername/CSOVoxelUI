@@ -813,7 +813,7 @@ public:
                                 inst.scaleAlphaMesh[1] = alpha;
                                 uint32_t meshIdxU = static_cast<uint32_t>(std::max(0, it->second));
                                 std::memcpy(&inst.scaleAlphaMesh[2], &meshIdxU, sizeof(uint32_t));
-                                inst.scaleAlphaMesh[3] = 0.0f;
+                                inst.scaleAlphaMesh[3] = world.fullbright ? 1.0f : 0.0f;
 
                                 outMdlInstances.push_back(inst);
                                 expandBounds(px - 20.0f, py - 20.0f, pz, px + 20.0f, py + 20.0f, pz + kBlockUnits);

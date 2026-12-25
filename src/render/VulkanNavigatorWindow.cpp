@@ -105,6 +105,14 @@ void ExtractFrustumPlanes(const Mat4& vp, float planes[6][4]) {
     }
 }
 
+static inline vxl3_t ToWorldCoords(const vxl3_t& vxl) {
+    return vxl3_t{
+        vxl.x + g_vxlNegativeMaxHalfCoords.x,
+        vxl.y + g_vxlNegativeMaxHalfCoords.y,
+        vxl.z + g_vxlNegativeMaxHalfCoords.z
+    };
+}
+
 const char* GetEditModeName(NavEditMode mode) {
     switch (mode) {
         case NavEditMode::Freelook:      return "Freelook";
@@ -2401,17 +2409,32 @@ void VulkanNavigatorWindow::BuildNavigatorImGui() {
         ImGui::SetMouseCursor(ImGuiMouseCursor_None);
     }
 
-    // Crosshair when mouse look is active
-    if (m_mouseLookActive && !m_showHelpMenu && !m_showCatalogMenu && !m_showInspectMenu && !m_pendingConflict.active) {
+    // Crosshair and camera coordinate when no menu/modal is open
+    if (!m_showHelpMenu && !m_showCatalogMenu && !m_showInspectMenu && !m_pendingConflict.active) {
         ImDrawList* fg = ImGui::GetForegroundDrawList();
         ImVec2 center(m_swapchainExtent.width * 0.5f, m_swapchainExtent.height * 0.5f);
-        ImU32 col = (m_editMode != NavEditMode::Freelook && m_hasHover)
-            ? IM_COL32(255, 240, 80, 230)
-            : IM_COL32(255, 255, 255, 180);
-        fg->AddLine(ImVec2(center.x - 8, center.y), ImVec2(center.x - 2, center.y), col, 1.5f);
-        fg->AddLine(ImVec2(center.x + 2, center.y), ImVec2(center.x + 8, center.y), col, 1.5f);
-        fg->AddLine(ImVec2(center.x, center.y - 8), ImVec2(center.x, center.y - 2), col, 1.5f);
-        fg->AddLine(ImVec2(center.x, center.y + 2), ImVec2(center.x, center.y + 8), col, 1.5f);
+        if (m_mouseLookActive) {
+            ImU32 col = (m_editMode != NavEditMode::Freelook && m_hasHover)
+                ? IM_COL32(255, 240, 80, 230)
+                : IM_COL32(255, 255, 255, 180);
+            fg->AddLine(ImVec2(center.x - 8, center.y), ImVec2(center.x - 2, center.y), col, 1.5f);
+            fg->AddLine(ImVec2(center.x + 2, center.y), ImVec2(center.x + 8, center.y), col, 1.5f);
+            fg->AddLine(ImVec2(center.x, center.y - 8), ImVec2(center.x, center.y - 2), col, 1.5f);
+            fg->AddLine(ImVec2(center.x, center.y + 2), ImVec2(center.x, center.y + 8), col, 1.5f);
+        }
+
+        int camX = static_cast<int>(std::floor(m_camPos[0] / VulkanChunkMesher::kBlockUnits)) + g_vxlNegativeMaxHalfCoords.x;
+        int camY = static_cast<int>(std::floor(m_camPos[1] / VulkanChunkMesher::kBlockUnits)) + g_vxlNegativeMaxHalfCoords.y;
+        int camZ = static_cast<int>(std::floor(m_camPos[2] / VulkanChunkMesher::kBlockUnits)) + g_vxlNegativeMaxHalfCoords.z;
+        char coordBuf[64];
+        snprintf(coordBuf, sizeof(coordBuf), "(%d, %d, %d)", camX, camY, camZ);
+        ImVec2 txtSz = ImGui::CalcTextSize(coordBuf);
+        ImVec2 txtPos(center.x - txtSz.x * 0.5f, center.y + 14.0f);
+        fg->AddRectFilled(
+            ImVec2(txtPos.x - 6.0f, txtPos.y - 2.0f),
+            ImVec2(txtPos.x + txtSz.x + 6.0f, txtPos.y + txtSz.y + 2.0f),
+            IM_COL32(0, 0, 0, 120), 4.0f);
+        fg->AddText(txtPos, IM_COL32(255, 255, 255, 225), coordBuf);
     }
 
     // Toast notification at top-center
@@ -2621,11 +2644,14 @@ void VulkanNavigatorWindow::RenderInspectorWindow() {
             uint16_t raw = m_world->GetVoxelBlock(m_inspectCoords);
             uint16_t propId = raw & VXL_PROP_BIT;
             if (propId == 0) {
-                ImGui::TextDisabled("Block at (%d, %d, %d) is empty (Air).", m_inspectCoords.x, m_inspectCoords.y, m_inspectCoords.z);
+                vxl3_t w = ToWorldCoords(m_inspectCoords);
+                ImGui::TextDisabled("Block at (%d, %d, %d) is empty (Air).", w.x, w.y, w.z);
             } else {
                 CVoxelProp* prop = CVoxelProp::GetVoxelProp(propId);
                 uint16_t rot = (raw >> 12) & 0x3u;
-                ImGui::Text("Coords: (%d, %d, %d)  |  Raw: 0x%04X", m_inspectCoords.x, m_inspectCoords.y, m_inspectCoords.z, raw);
+                vxl3_t w = ToWorldCoords(m_inspectCoords);
+                ImGui::Text("Coords: (%d, %d, %d)  |  Voxel: (%d, %d, %d)  |  Raw: 0x%04X",
+                            w.x, w.y, w.z, m_inspectCoords.x, m_inspectCoords.y, m_inspectCoords.z, raw);
                 ImGui::Text("Prop ID: %u (%s)", propId, prop ? prop->m_strPropJsonId.c_str() : "Unknown");
                 if (prop) {
                     ImGui::Text("Size: %dx%dx%d | Dummy: %d | Entity: %s (%d)",
@@ -2682,7 +2708,8 @@ void VulkanNavigatorWindow::RenderInspectorWindow() {
                             if (ent->m_iEncodedCoordsSend[i] == 0) continue;
                             vxl3_t d{};
                             DecodeCoords(ent->m_iEncodedCoordsSend[i], &d);
-                            ImGui::BulletText("[%d] -> (%d, %d, %d)", i, d.x, d.y, d.z);
+                            vxl3_t wd = ToWorldCoords(d);
+                            ImGui::BulletText("[%d] -> (%d, %d, %d)", i, wd.x, wd.y, wd.z);
                             ImGui::SameLine();
                             ImGui::PushID(100 + i);
                             if (ImGui::SmallButton("Unlink")) {
@@ -2697,7 +2724,8 @@ void VulkanNavigatorWindow::RenderInspectorWindow() {
                             if (ent->m_iEncodedCoordsReceive[i] == 0) continue;
                             vxl3_t s{};
                             DecodeCoords(ent->m_iEncodedCoordsReceive[i], &s);
-                            ImGui::BulletText("[%d] <- (%d, %d, %d)", i, s.x, s.y, s.z);
+                            vxl3_t ws = ToWorldCoords(s);
+                            ImGui::BulletText("[%d] <- (%d, %d, %d)", i, ws.x, ws.y, ws.z);
                         }
                         ImGui::TreePop();
                     }
@@ -2864,9 +2892,11 @@ void VulkanNavigatorWindow::RenderBottomRightHud() {
         } else if (m_editMode == NavEditMode::PerBlockBuild) {
             ImGui::TextDisabled("LMB: Place Single | RMB: Delete | Shift+LMB/RMB: Air Replace/Clear");
         } else if (m_editMode == NavEditMode::Link) {
-            if (m_hasLinkSender)
+            if (m_hasLinkSender) {
+                vxl3_t ws = ToWorldCoords(m_linkSender);
                 ImGui::TextColored(ImVec4(1.0f, 0.85f, 0.25f, 1.0f), "Sender: (%d,%d,%d) | LMB:Link RMB:Unlink",
-                                   m_linkSender.x, m_linkSender.y, m_linkSender.z);
+                                   ws.x, ws.y, ws.z);
+            }
             else
                 ImGui::TextDisabled("LMB: Pick Sender | RMB: Clear Links");
         } else if (m_editMode == NavEditMode::Rotate) {
@@ -2910,7 +2940,8 @@ void VulkanNavigatorWindow::RenderBottomRightHud() {
             }
             if (hp) {
                 ImGui::Separator();
-                ImGui::Text("Aim: %s (%d,%d,%d) [X:Inspect]", hp->m_strPropJsonId.c_str(), root.x, root.y, root.z);
+                vxl3_t wr = ToWorldCoords(root);
+                ImGui::Text("Aim: %s (%d,%d,%d) [X:Inspect]", hp->m_strPropJsonId.c_str(), wr.x, wr.y, wr.z);
                 if (m_editMode != NavEditMode::Freelook && hp->m_iEntityType != VoxelEntityType::NONE) {
                     ImGui::TextColored(ImVec4(0.5f, 1.0f, 0.5f, 1.0f), "[E] Activate (%s)",
                                        CVoxelProp::GetEntityTypeName(hp->m_iEntityType));
@@ -3925,8 +3956,9 @@ void VulkanNavigatorWindow::HandleFunctionA() {
                 m_pendingConflict.rot = placeRot;
                 m_pendingConflict.conflictCount = conflicts;
                 std::string pname = prop ? prop->m_strPropJsonId : std::to_string(m_placePropId);
+                vxl3_t wt = ToWorldCoords(target);
                 m_pendingConflict.summary = "Placing [" + std::to_string(m_placePropId) + "] " + pname +
-                    " at (" + std::to_string(target.x) + "," + std::to_string(target.y) + "," + std::to_string(target.z) +
+                    " at (" + std::to_string(wt.x) + "," + std::to_string(wt.y) + "," + std::to_string(wt.z) +
                     ") will overwrite existing blocks.";
                 SetMouseLook(false);
                 return;
@@ -3948,7 +3980,8 @@ void VulkanNavigatorWindow::HandleFunctionA() {
             }
             m_linkSender = root;
             m_hasLinkSender = true;
-            ShowToast("Picked sender at (" + std::to_string(root.x) + "," + std::to_string(root.y) + "," + std::to_string(root.z) + ")", 2.5f);
+            vxl3_t wr = ToWorldCoords(root);
+            ShowToast("Picked sender at (" + std::to_string(wr.x) + "," + std::to_string(wr.y) + "," + std::to_string(wr.z) + ")", 2.5f);
         } else {
             std::string msg;
             bool ok = m_world->LinkEntities(m_linkSender, root, &msg);
@@ -4111,7 +4144,8 @@ void VulkanNavigatorWindow::HandleEditActivate() {
                     m_camPos[0] = (dst.x + 0.5f) * VulkanChunkMesher::kBlockUnits;
                     m_camPos[1] = (dst.y + 0.5f) * VulkanChunkMesher::kBlockUnits;
                     m_camPos[2] = (dst.z + 1.5f) * VulkanChunkMesher::kBlockUnits;
-                    ShowToast("Teleported to (" + std::to_string(dst.x) + "," + std::to_string(dst.y) + "," + std::to_string(dst.z) + ")");
+                    vxl3_t wd = ToWorldCoords(dst);
+                    ShowToast("Teleported to (" + std::to_string(wd.x) + "," + std::to_string(wd.y) + "," + std::to_string(wd.z) + ")");
                     return;
                 }
             }

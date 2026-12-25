@@ -686,6 +686,7 @@ def build_mdl_vert() -> list[int]:
     b.set_mem_model()
 
     t_void = b.t_void()
+    t_bool = b.t_bool()
     t_u32 = b.t_uint()
     t_i32 = b.t_int(True)
     t_f32 = b.t_float()
@@ -700,6 +701,7 @@ def build_mdl_vert() -> list[int]:
     c_055 = b.c_f32(0.55)
     c_045 = b.c_f32(0.45)
     c_025 = b.c_f32(0.25)
+    c_05 = b.c_f32(0.5)
     c_sun = b.c_composite(t_v3f, b.c_f32(0.4), b.c_f32(0.5), b.c_f32(0.8))
 
     t_inst = b.t_struct(t_v4f, t_v4f)
@@ -743,8 +745,10 @@ def build_mdl_vert() -> list[int]:
     b.decorate(v_out_light, DecLocation, 2)
     v_out_alpha = b.g_var(b.t_ptr(SC_Output, t_f32), SC_Output)
     b.decorate(v_out_alpha, DecLocation, 3)
-    v_pos = b.g_var(b.t_ptr(SC_Output, t_v4f), SC_Output)
-    b.decorate(v_pos, DecBuiltIn, BuiltInPosition)
+    t_per_vert = b.t_struct(t_v4f)
+    b.member_decorate(t_per_vert, 0, DecBuiltIn, BuiltInPosition)
+    b.decorate(t_per_vert, DecBlock)
+    v_pos = b.g_var(b.t_ptr(SC_Output, t_per_vert), SC_Output)
 
     fn_main = b.id()
     b.add_entry_point(ExecVertex, fn_main, "main", [
@@ -763,6 +767,7 @@ def build_mdl_vert() -> list[int]:
     yaw = b.op(OpCompositeExtract, t_f32, pos_yaw, 3)
     scale = b.op(OpCompositeExtract, t_f32, sc_al_m, 0)
     alpha = b.op(OpCompositeExtract, t_f32, sc_al_m, 1)
+    fullbright = b.op(OpCompositeExtract, t_f32, sc_al_m, 3)
 
     c = b.op(OpExtInst, t_f32, glsl, GLSL_Cos, yaw)
     s = b.op(OpExtInst, t_f32, glsl, GLSL_Sin, yaw)
@@ -790,14 +795,18 @@ def build_mdl_vert() -> list[int]:
     ndotl = b.op(OpDot, t_f32, rn, sun)
     raw_light = b.op(OpFAdd, t_f32, b.op(OpFMul, t_f32, ndotl, c_055), c_045)
     light = b.op(OpExtInst, t_f32, glsl, GLSL_FClamp, raw_light, c_025, c_f1)
+    is_fb = b.op(OpFOrdGreaterThan, t_bool, fullbright, c_05)
+    final_light = b.op(OpSelect, t_f32, is_fb, c_f1, light)
 
     b.emit(OpStore, v_out_uv, b.op(OpLoad, t_v2f, v_in_uv))
     b.emit(OpStore, v_out_tex, b.op(OpLoad, t_u32, v_in_tex))
-    b.emit(OpStore, v_out_light, light)
+    b.emit(OpStore, v_out_light, final_light)
     b.emit(OpStore, v_out_alpha, alpha)
 
     mvp = b.op(OpLoad, t_m4f, b.op(OpAccessChain, b.t_ptr(SC_PushConstant, t_m4f), v_pc, c_i0))
-    b.emit(OpStore, v_pos, b.op(OpMatrixTimesVector, t_v4f, mvp, wp4))
+    clip = b.op(OpMatrixTimesVector, t_v4f, mvp, wp4)
+    pos_ptr = b.op(OpAccessChain, b.t_ptr(SC_Output, t_v4f), v_pos, c_i0)
+    b.emit(OpStore, pos_ptr, clip)
     b.emit(OpReturn)
     b.emit(OpFunctionEnd)
     return b.build()

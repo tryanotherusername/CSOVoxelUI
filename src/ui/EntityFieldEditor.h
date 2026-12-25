@@ -504,8 +504,22 @@ inline void RenderEntityExtraFieldsEditor(
 						std::string utf8 = WideToUtf8(w);
 						char lbl[32];
 						snprintf(lbl, sizeof(lbl), "TextBar #%zu", k);
-						ImGui::SetNextItemWidth(-100.0f);
-						if (ImGui::InputText(lbl, &utf8))
+						bool useMultiline = (maxWChars >= 64) || (utf8.find('\n') != std::string::npos);
+						bool edited = false;
+						if (useMultiline)
+						{
+							int lineCount = 1 + static_cast<int>(std::count(utf8.begin(), utf8.end(), '\n'));
+							int minLines = (maxWChars >= 64) ? 4 : 3;
+							int visLines = std::clamp(lineCount + 1, minLines, 8);
+							float boxH = ImGui::GetTextLineHeight() * static_cast<float>(visLines) + ImGui::GetStyle().FramePadding.y * 2.0f;
+							edited = ImGui::InputTextMultiline(lbl, &utf8, ImVec2(-100.0f, boxH));
+						}
+						else
+						{
+							ImGui::SetNextItemWidth(-100.0f);
+							edited = ImGui::InputText(lbl, &utf8);
+						}
+						if (edited)
 						{
 							std::wstring nw = Utf8ToWide(utf8);
 							std::memset(buf.data() + rel, 0, sub.size);
@@ -523,8 +537,22 @@ inline void RenderEntityExtraFieldsEditor(
 			{
 				std::string str(reinterpret_cast<const char*>(buf.data()),
 					strnlen(reinterpret_cast<const char*>(buf.data()), buf.size()));
-				ImGui::SetNextItemWidth(-100.0f);
-				if (ImGui::InputText("UTF-8", &str))
+				bool useMultiline = (buf.size() >= 64) || (str.find('\n') != std::string::npos);
+				bool edited = false;
+				if (useMultiline)
+				{
+					int lineCount = 1 + static_cast<int>(std::count(str.begin(), str.end(), '\n'));
+					int minLines = (buf.size() >= 64) ? 4 : 3;
+					int visLines = std::clamp(lineCount + 1, minLines, 8);
+					float boxH = ImGui::GetTextLineHeight() * static_cast<float>(visLines) + ImGui::GetStyle().FramePadding.y * 2.0f;
+					edited = ImGui::InputTextMultiline("UTF-8", &str, ImVec2(-100.0f, boxH));
+				}
+				else
+				{
+					ImGui::SetNextItemWidth(-100.0f);
+					edited = ImGui::InputText("UTF-8", &str);
+				}
+				if (edited)
 				{
 					std::memset(buf.data(), 0, buf.size());
 					size_t copyLen = std::min<size_t>(str.size(), buf.size() - 1);
@@ -541,8 +569,22 @@ inline void RenderEntityExtraFieldsEditor(
 				std::wstring w(reinterpret_cast<const wchar_t*>(buf.data()),
 					wcsnlen(reinterpret_cast<const wchar_t*>(buf.data()), maxWChars));
 				std::string utf8 = WideToUtf8(w);
-				ImGui::SetNextItemWidth(-100.0f);
-				if (ImGui::InputText("UTF-16", &utf8))
+				bool useMultiline = (maxWChars >= 64) || (utf8.find('\n') != std::string::npos);
+				bool edited = false;
+				if (useMultiline)
+				{
+					int lineCount = 1 + static_cast<int>(std::count(utf8.begin(), utf8.end(), '\n'));
+					int minLines = (maxWChars >= 64) ? 4 : 3;
+					int visLines = std::clamp(lineCount + 1, minLines, 8);
+					float boxH = ImGui::GetTextLineHeight() * static_cast<float>(visLines) + ImGui::GetStyle().FramePadding.y * 2.0f;
+					edited = ImGui::InputTextMultiline("UTF-16", &utf8, ImVec2(-100.0f, boxH));
+				}
+				else
+				{
+					ImGui::SetNextItemWidth(-100.0f);
+					edited = ImGui::InputText("UTF-16", &utf8);
+				}
+				if (edited)
 				{
 					std::wstring nw = Utf8ToWide(utf8);
 					std::memset(buf.data(), 0, buf.size());

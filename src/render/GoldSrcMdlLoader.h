@@ -366,16 +366,14 @@ public:
         const std::vector<Mat3x4> boneTransforms = ComputeBoneTransforms(buf, hdr, seqIdx);
 
         const auto* bodyparts = reinterpret_cast<const mstudiobodyparts_t*>(buf.data() + hdr->bodypartindex);
-        const int bpStart = (bodypartIdx >= 0 && bodypartIdx < hdr->numbodyparts) ? bodypartIdx : 0;
-        const int bpEnd = (bodypartIdx >= 0 && bodypartIdx < hdr->numbodyparts) ? (bodypartIdx + 1) : hdr->numbodyparts;
 
-        for (int bp = bpStart; bp < bpEnd; ++bp) {
+        for (int bp = 0; bp < hdr->numbodyparts; ++bp) {
             if (bodyparts[bp].nummodels <= 0 || bodyparts[bp].modelindex < 0) continue;
             size_t mdlTableBytes = static_cast<size_t>(bodyparts[bp].nummodels) * sizeof(mstudiomodel_t);
             if (static_cast<size_t>(bodyparts[bp].modelindex) + mdlTableBytes > buf.size()) continue;
 
             const auto* models = reinterpret_cast<const mstudiomodel_t*>(buf.data() + bodyparts[bp].modelindex);
-            int smIdx = (submodelIdx >= 0 && submodelIdx < bodyparts[bp].nummodels) ? submodelIdx : 0;
+            int smIdx = (bp == bodypartIdx && submodelIdx >= 0 && submodelIdx < bodyparts[bp].nummodels) ? submodelIdx : 0;
             const auto& mdl = models[smIdx];
 
             if (mdl.numverts <= 0 || mdl.numnorms <= 0 || mdl.nummesh <= 0) continue;
